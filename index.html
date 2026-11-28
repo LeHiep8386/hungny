@@ -543,39 +543,14 @@
       margin-bottom: 8px;
     }
 
-    .photo-eval-list {
-      display: flex;
-      flex-direction: column;
-      gap: 8px;
-    }
-
-    .photo-eval-item {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      padding: 10px 12px;
-      border-radius: 10px;
-      background: #f9fafb;
-      border: 1px solid #e5e7eb;
-      cursor: pointer;
-      font-size: 13px;
-      line-height: 1.45;
-      color: #374151;
-    }
-
-    .photo-eval-item.checked {
+    .photo-story-box {
       background: #fdf2f8;
-      border-color: #fbcfe8;
-      color: #9d174d;
-    }
-
-    .photo-eval-item input[type="checkbox"] {
-      width: 16px;
-      height: 16px;
-      margin-top: 2px;
-      accent-color: #db2777;
-      cursor: pointer;
-      flex-shrink: 0;
+      border: 1px solid #fbcfe8;
+      border-radius: 14px;
+      padding: 14px 16px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #1f2937;
     }
 
     .taste-note-box {
@@ -628,34 +603,45 @@
 
     const PHOTO_PAGES = [
       { key: "p1", pageTitle: "Ảnh 1/5 — Toàn Bộ CV & Chân Dung", type: "cv" },
-      { key: "p2", pageTitle: "Ảnh 2/5 — Khuôn Mặt, Mắt & Dáng Người", type: "dress" },
-      { key: "p3", pageTitle: "Ảnh 3/5 — Vú, Eo & Tay", type: "dress" },
-      { key: "p4", pageTitle: "Ảnh 4/5 — Mông, Chân & Dáng Người", type: "dress" },
+      { key: "p2", pageTitle: "Ảnh 2/5 — Gương Mặt, Ánh Mắt & Dáng Đứng", type: "dress" },
+      { key: "p3", pageTitle: "Ảnh 3/5 — Vú, Vòng Eo & Dáng Tay", type: "dress" },
+      { key: "p4", pageTitle: "Ảnh 4/5 — Vòng Mông, Đôi Chân & Tỷ Lệ Dáng", type: "dress" },
       { key: "p5", pageTitle: "Ảnh 5/5 — Tổng Thể Khuôn Mặt, Eo, Mông & Chân", type: "dress" }
     ];
 
-    // Mỗi ảnh (2, 3, 4, 5) có bộ tiêu chí & nhận xét khác nhau theo từng bộ phận cơ thể
-    const DRESS_EVAL_CRITERIA_BY_SLOT = {
-      p2: [
-        { label: "Khuôn mặt", comment: "Gương mặt cân đối, nét mặt thanh tú và dễ tạo thiện cảm ngay khi nhìn." },
-        { label: "Mắt", comment: "Đôi mắt rõ nét, ánh nhìn sáng và có hồn." },
-        { label: "Dáng người", comment: "Dáng đứng thẳng, tổng thể thân người gọn gàng và hài hòa." }
-      ],
-      p3: [
-        { label: "Vú", comment: "Vòng 1 đầy đặn, phần thân trên nổi bật và cân đối với dáng người." },
-        { label: "Eo", comment: "Vòng eo thon gọn, tạo độ thắt rõ ràng giữa thân trên và thân dưới." },
-        { label: "Tay", comment: "Đôi tay thon mảnh, cử chỉ và dáng tay đặt tự nhiên, mềm mại." }
-      ],
-      p4: [
-        { label: "Mông", comment: "Vòng 3 tròn đầy, đường cong phía sau rõ nét và hài hòa." },
-        { label: "Chân", comment: "Đôi chân thon dài, thẳng đẹp và tạo cảm giác vóc dáng thanh thoát." },
-        { label: "Dáng người", comment: "Dáng người uyển chuyển, khung hình rộng làm nổi bật tỷ lệ cơ thể." }
-      ],
-      p5: [
-        { label: "Khuôn mặt & Mắt", comment: "Gương mặt sáng kết hợp ánh mắt rõ nét tạo điểm nhấn thu hút." },
-        { label: "Eo & Mông", comment: "Vòng eo nhỏ kết hợp vòng 3 đầy đặn tạo đường cong đồng hồ cát rõ ràng." },
-        { label: "Chân & Tay", comment: "Tay và chân thon gọn, hài hòa với tổng thể vóc dáng từ đầu đến chân." }
-      ]
+    // Mỗi ảnh (2, 3, 4, 5) là một đoạn văn 5-6 câu khác nhau miêu tả người trong ảnh
+    const DRESS_PARAGRAPHS_BY_SLOT = {
+      p2:
+        "Trong khung hình này, người trong ảnh gây chú ý trước tiên nhờ khuôn mặt sáng sủa và đường nét hài hòa tự nhiên. " +
+        "Đôi mắt mở rõ với ánh nhìn tập trung, tạo cảm giác tươi tắn và có chiều sâu khi đối diện trực tiếp. " +
+        "Sống mũi thanh cùng bờ môi nhẹ nhàng giúp gương mặt giữ được nét mềm mại mà vẫn rất cuốn hút. " +
+        "Dáng người đứng thẳng gọn gàng khiến tổng thể trông thanh thoát, không bị nặng nề hay gượng gạo. " +
+        "Cách giữ tư thế tự nhiên của nhân vật làm nổi bật thần thái nhẹ nhàng và dễ tạo thiện cảm ngay từ ánh nhìn đầu tiên. " +
+        "Nhìn tổng thể ở bức ảnh này, nét mặt và dáng đứng ăn khớp với nhau tạo nên vẻ đẹp dịu dàng, sáng sủa.",
+
+      p3:
+        "Ở góc ảnh này, phần thân trên của người trong ảnh trở thành điểm nhấn rõ rệt với vòng vú đầy đặn và cân đối. " +
+        "Độ nở nang của vòng một kết hợp cùng phần vai gọn giúp đường nét thân trên trông nữ tính và thu hút hơn. " +
+        "Ngay bên dưới là vòng eo thon nhỏ tạo độ thắt rõ ràng, làm nổi bật sự chuyển tiếp mềm mại của vóc dáng. " +
+        "Đôi tay buông thả và chuyển động nhẹ nhàng theo dáng đi mang lại cảm giác uyển chuyển, tự nhiên. " +
+        "Từng ngón tay và cổ tay thon mảnh góp phần giữ cho tổng thể phần trên không bị thô dù vòng ngực khá nổi bật. " +
+        "Sự kết hợp giữa vòng vú đầy đặn, vòng eo gọn và dáng tay mềm mại giúp người trong ảnh toát lên nét quyến rũ rất riêng.",
+
+      p4:
+        "Chuyển sang bức ảnh này, điểm thu hút chính nằm ở phần vòng mông tròn đầy và đôi chân thon dài phía dưới. " +
+        "Đường cong mông rõ nét giúp phần thân sau có độ đầy đặn hài hòa và tạo sức hút khi nhìn từ xa. " +
+        "Đôi chân thẳng và thon gọn kéo dài tỷ lệ cơ thể, khiến dáng người trông cao ráo và thanh thoát hơn. " +
+        "Từng bước chân và tư thế đặt chân giữ được sự cân bằng, làm nổi bật sự săn chắc và dẻo dai của phần thân dưới. " +
+        "Dáng người uyển chuyển trong khung hình rộng giúp người xem dễ nhận ra sự cân xứng giữa hông, đùi và bắp chân. " +
+        "Tổng thể phần mông và chân ở góc nhìn này mang lại cảm giác khỏe khoắn, gợi cảm nhưng vẫn giữ được nét gọn gàng.",
+
+      p5:
+        "Đến khung hình này, người trong ảnh hiện lên với sự hòa quyện trọn vẹn giữa nét mặt xinh xắn và đường cong cơ thể. " +
+        "Khuôn mặt với đôi mắt sáng vẫn giữ được vẻ dịu dàng, giúp tổng thể bức ảnh có điểm tựa cảm xúc rõ ràng. " +
+        "Phần eo thon gọn đóng vai trò cầu nối nổi bật, làm bật lên cả độ đầy đặn của vòng vú lẫn độ cong của vòng mông. " +
+        "Đôi tay thon thả kết hợp cùng đôi chân đẹp tạo nên sự liền mạch từ trên xuống dưới cho toàn bộ dáng người. " +
+        "Tư thế tạo dáng thoải mái giúp mọi đường nét trên cơ thể đều xuất hiện tự nhiên mà không bị phô trương quá mức. " +
+        "Đây là góc nhìn khép lại trọn vẹn hình ảnh người trong ảnh với đầy đủ điểm nhấn từ khuôn mặt, eo, mông đến đôi chân."
     };
 
     const criteriaList = [
@@ -703,11 +689,11 @@
         bodyType: "Cơ điện tử",
         image: "./face-question.png",
         bodyPhotos: {
-          p1: "./cv-full.jpg",
+          p1: "./cv-full.png",
           p2: "./dress-1.png",
           p3: "./dress-2.png",
           p4: "./dress-3.png",
-          p5: "./dress-3.png"
+          p5: "./dress-4.jpg"
         }
       },
       {
@@ -878,7 +864,7 @@
       };
     });
 
-    const STORAGE_KEY = "profile_checks_11_v11";
+    const STORAGE_KEY = "profile_checks_11_v13";
 
     function loadSavedChecks() {
       try {
@@ -915,8 +901,6 @@
         savedChecks[personId] = {
           items: {},
           evaluated: false,
-          customNote: "",
-          photoChecks: {},
           photoNotes: {}
         };
       }
@@ -925,12 +909,6 @@
       }
       if (typeof savedChecks[personId].evaluated !== "boolean") {
         savedChecks[personId].evaluated = false;
-      }
-      if (typeof savedChecks[personId].customNote !== "string") {
-        savedChecks[personId].customNote = "";
-      }
-      if (!savedChecks[personId].photoChecks || typeof savedChecks[personId].photoChecks !== "object") {
-        savedChecks[personId].photoChecks = {};
       }
       if (!savedChecks[personId].photoNotes || typeof savedChecks[personId].photoNotes !== "object") {
         savedChecks[personId].photoNotes = {};
@@ -955,26 +933,6 @@
           String(p.cardBirthYear || p.birthYear).includes(kw) ||
           (p.tag || "").toLowerCase().includes(kw)
       );
-    }
-
-    function buildDressPhotoSummary(slotKey, checkedMap, noteText) {
-      const list = DRESS_EVAL_CRITERIA_BY_SLOT[slotKey] || [];
-      const activeItems = list.filter((_, i) => !!checkedMap[i]);
-
-      const parts = [];
-      if (activeItems.length > 0) {
-        const names = activeItems.map((it) => it.label).join(", ");
-        const details = activeItems.map((it) => it.comment).join(" ");
-        parts.push(`Điểm nhấn đã chọn (${escapeHtml(names)}): ${escapeHtml(details)}`);
-      } else {
-        parts.push("Chưa tích điểm nhấn nào ở ảnh này — hãy tích chọn các mục bên trên.");
-      }
-
-      if (noteText && noteText.trim()) {
-        parts.push(`Nhận xét thêm: "${escapeHtml(noteText.trim())}".`);
-      }
-
-      return parts.join(" ");
     }
 
     function openSinglePhotoPage(personId, photoIdx = 0, pushHistory = true) {
@@ -1078,53 +1036,29 @@
       `;
     }
 
-    function renderDressPageRightPanel(person, pageMeta, state) {
+    function renderDressPageRightPanel(pageMeta, state) {
       const slotKey = pageMeta.key;
-      const slotCriteria = DRESS_EVAL_CRITERIA_BY_SLOT[slotKey] || [];
-      if (!state.photoChecks[slotKey] || typeof state.photoChecks[slotKey] !== "object") {
-        state.photoChecks[slotKey] = {};
-      }
+      const paragraphText = DRESS_PARAGRAPHS_BY_SLOT[slotKey] || "";
       if (typeof state.photoNotes[slotKey] !== "string") {
         state.photoNotes[slotKey] = "";
       }
-
-      const checkedMap = state.photoChecks[slotKey];
       const noteText = state.photoNotes[slotKey];
-
-      const checksHTML = slotCriteria
-        .map((item, idx) => {
-          const isChecked = !!checkedMap[idx];
-          return `
-            <label class="photo-eval-item ${isChecked ? "checked" : ""}">
-              <input
-                type="checkbox"
-                class="js-dress-check"
-                data-slot="${escapeHtml(slotKey)}"
-                data-idx="${idx}"
-                ${isChecked ? "checked" : ""}
-              />
-              <div>
-                <div><strong>${escapeHtml(item.label)}</strong></div>
-                <div style="font-size:12px;margin-top:2px;opacity:0.9;">${escapeHtml(item.comment)}</div>
-              </div>
-            </label>
-          `;
-        })
-        .join("");
 
       return `
         <div class="traits-section">
-          <h3>Vẻ đẹp &amp; điểm nhấn — ${escapeHtml(pageMeta.pageTitle)}</h3>
-          <div class="photo-eval-list">${checksHTML}</div>
+          <h3>Đánh giá chi tiết — ${escapeHtml(pageMeta.pageTitle)}</h3>
+          <div class="photo-story-box">
+            <p>${escapeHtml(paragraphText)}</p>
+          </div>
         </div>
 
         <div class="taste-note-box">
-          <p id="dressPhotoSummary">${buildDressPhotoSummary(slotKey, checkedMap, noteText)}</p>
+          <strong>Ghi chú cá nhân cho ảnh này</strong>
           <input
             type="text"
             id="dressPhotoNoteInput"
             class="note-input"
-            placeholder="Tự ghi thêm nhận xét riêng cho ảnh này..."
+            placeholder="Nhập thêm nhận xét của bạn cho ảnh này..."
             value="${escapeHtml(noteText)}"
           />
         </div>
@@ -1154,7 +1088,7 @@
       const rightPanelContent =
         pageMeta.type === "cv"
           ? renderCvPageRightPanel(person)
-          : renderDressPageRightPanel(person, pageMeta, state);
+          : renderDressPageRightPanel(pageMeta, state);
 
       singlePhotoView.innerHTML = `
         <div class="top-nav">
@@ -1214,29 +1148,11 @@
 
       if (pageMeta.type === "dress") {
         const slotKey = pageMeta.key;
-
-        singlePhotoView.querySelectorAll(".js-dress-check").forEach((cb) => {
-          cb.addEventListener("change", () => {
-            const cIdx = Number(cb.dataset.idx);
-            state.photoChecks[slotKey][cIdx] = cb.checked;
-            saveState();
-            renderSinglePhotoPage(person, idx);
-          });
-        });
-
         const dressNoteInput = document.getElementById("dressPhotoNoteInput");
         if (dressNoteInput) {
           dressNoteInput.addEventListener("input", () => {
             state.photoNotes[slotKey] = dressNoteInput.value;
             saveState();
-            const summaryEl = document.getElementById("dressPhotoSummary");
-            if (summaryEl) {
-              summaryEl.innerHTML = buildDressPhotoSummary(
-                slotKey,
-                state.photoChecks[slotKey],
-                state.photoNotes[slotKey]
-              );
-            }
           });
         }
       }
