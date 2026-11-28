@@ -1,0 +1,812 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Danh Sách Hồ Sơ & Đánh Giá</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: #f4f6f9;
+      color: #1f2937;
+      padding: 32px 20px;
+    }
+
+    .container {
+      max-width: 1160px;
+      margin: 0 auto;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    .header h1 {
+      font-size: 30px;
+      color: #111827;
+      margin-bottom: 14px;
+    }
+
+    .toolbar {
+      display: flex;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 28px;
+    }
+
+    .search-box {
+      width: 100%;
+      max-width: 420px;
+      padding: 11px 16px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      font-size: 15px;
+      background: #fff;
+      outline: none;
+    }
+
+    .search-box:focus {
+      border-color: #ec4899;
+      box-shadow: 0 0 0 3px rgba(236, 72, 153, 0.15);
+    }
+
+    .btn-reset {
+      padding: 11px 16px;
+      border: none;
+      border-radius: 10px;
+      background: #e5e7eb;
+      color: #374151;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-reset:hover {
+      background: #d1d5db;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      gap: 22px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 16px;
+      padding: 24px 20px 20px;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
+    }
+
+    .avatar-wrap {
+      width: 124px;
+      height: 124px;
+      border-radius: 50%;
+      padding: 4px;
+      background: linear-gradient(135deg, #ec4899, #8b5cf6);
+      margin-bottom: 14px;
+      flex-shrink: 0;
+    }
+
+    .avatar {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      object-fit: cover;
+      background: #e5e7eb;
+      border: 3px solid #fff;
+      display: block;
+    }
+
+    .name {
+      font-size: 19px;
+      font-weight: 700;
+      color: #111827;
+      text-align: center;
+      margin-bottom: 6px;
+    }
+
+    .info-box {
+      width: 100%;
+      background: #fdf2f8;
+      border-radius: 10px;
+      padding: 10px 12px;
+      margin-bottom: 14px;
+      font-size: 13.5px;
+      color: #374151;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .info-row {
+      display: flex;
+      justify-content: space-between;
+    }
+
+    .info-label {
+      color: #6b7280;
+    }
+
+    .info-val {
+      font-weight: 600;
+      color: #111827;
+    }
+
+    .info-val.highlight {
+      color: #db2777;
+    }
+
+    .checklist {
+      width: 100%;
+      border-top: 1px solid #f3f4f6;
+      padding-top: 12px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 7px 10px;
+      border-radius: 8px;
+      background: #f9fafb;
+      cursor: pointer;
+      user-select: none;
+      font-size: 14px;
+      color: #374151;
+    }
+
+    .check-item:hover {
+      background: #fdf2f8;
+    }
+
+    .check-item input[type="checkbox"] {
+      width: 17px;
+      height: 17px;
+      accent-color: #db2777;
+      cursor: pointer;
+    }
+
+    .check-item.checked span {
+      color: #be185d;
+      font-weight: 600;
+    }
+
+    .score-badge {
+      margin-top: 12px;
+      width: 100%;
+      text-align: center;
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: #fce7f3;
+      color: #9d174d;
+    }
+
+    .btn-eval {
+      margin-top: 10px;
+      width: 100%;
+      padding: 9px 14px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ec4899, #db2777);
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .btn-eval:hover {
+      opacity: 0.94;
+    }
+
+    .btn-eval:active {
+      transform: scale(0.98);
+    }
+
+    .result-box {
+      margin-top: 12px;
+      width: 100%;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #431407;
+    }
+
+    .result-title {
+      font-weight: 700;
+      color: #c2410c;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-hide-result {
+      border: none;
+      background: transparent;
+      color: #9a3412;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .custom-note-label {
+      display: block;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #7c2d12;
+      margin-bottom: 4px;
+    }
+
+    .custom-note-input {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid #fdba74;
+      border-radius: 8px;
+      font-size: 13px;
+      background: #fff;
+      color: #1f2937;
+      outline: none;
+    }
+
+    .custom-note-input:focus {
+      border-color: #ea580c;
+    }
+
+    .pagination {
+      margin-top: 32px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .page-btn {
+      min-width: 38px;
+      height: 38px;
+      padding: 0 12px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      background: #fff;
+      color: #1f2937;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .page-btn:hover:not(:disabled) {
+      background: #fdf2f8;
+      border-color: #db2777;
+      color: #db2777;
+    }
+
+    .page-btn.active {
+      background: #db2777;
+      border-color: #db2777;
+      color: #fff;
+    }
+
+    .page-btn:disabled {
+      opacity: 0.45;
+      cursor: not-allowed;
+    }
+
+    .jump-box {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      margin-left: 8px;
+      font-size: 14px;
+      color: #374151;
+    }
+
+    .jump-input {
+      width: 62px;
+      height: 38px;
+      padding: 0 8px;
+      border: 1px solid #d1d5db;
+      border-radius: 8px;
+      text-align: center;
+      font-size: 14px;
+      background: #fff;
+    }
+
+    .jump-btn {
+      height: 38px;
+      padding: 0 12px;
+      border: none;
+      border-radius: 8px;
+      background: #db2777;
+      color: #fff;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .jump-btn:hover {
+      background: #be185d;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <h1>Danh Sách Hồ Sơ & Đánh Giá</h1>
+      <div class="toolbar">
+        <input
+          type="text"
+          id="searchInput"
+          class="search-box"
+          placeholder="Tìm theo tên, quê quán hoặc năm sinh..."
+        />
+        <button type="button" class="btn-reset" id="resetAllBtn">Bỏ tích tất cả</button>
+      </div>
+    </div>
+
+    <div class="grid" id="peopleGrid"></div>
+    <div class="pagination" id="pagination"></div>
+  </div>
+
+  <script>
+    const ITEMS_PER_PAGE = 4;
+
+    const criteriaList = [
+      "Gương mặt khả ái",
+      "Vóc dáng cân đối",
+      "Nói chuyện duyên dáng",
+      "Hợp gu / Ấn tượng"
+    ];
+
+    const tastePhrasesByCriteria = {
+      "Gương mặt khả ái": "bị thu hút bởi nét dịu dàng, sáng sủa và dễ tạo thiện cảm ngay từ ánh nhìn đầu tiên",
+      "Vóc dáng cân đối": "chú trọng sự hài hòa, khỏe khoắn và vóc dáng gọn gàng",
+      "Nói chuyện duyên dáng": "thích sự khéo léo, cởi mở và cách trò chuyện cuốn hút, không gượng gạo",
+      "Hợp gu / Ấn tượng": "đề cao cảm giác đồng điệu, có điểm nhấn riêng khiến bạn nhớ lâu"
+    };
+
+    const people = [
+      {
+        id: "g1",
+        name: "Nguyễn Ngọc Anh",
+        birthYear: 2002,
+        hometown: "Hà Nội",
+        measurements: "86 - 60 - 90",
+        image: "https://images.pexels.com/photos/1382731/pexels-photo-1382731.jpeg?auto=compress&cs=tinysrgb&w=400"
+      },
+      {
+        id: "g2",
+        name: "Trần Minh Thư",
+        birthYear: 2003,
+        hometown: "TP. Hồ Chí Minh",
+        measurements: "84 - 58 - 89",
+        image: "https://images.pexels.com/photos/1382734/pexels-photo-1382734.jpeg?auto=compress&cs=tinysrgb&w=400"
+      },
+      {
+        id: "g3",
+        name: "Lê Khánh Linh",
+        birthYear: 2001,
+        hometown: "Đà Nẵng",
+        measurements: "88 - 61 - 92",
+        image: "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=400"
+      },
+      {
+        id: "g4",
+        name: "Phạm Bảo Ngọc",
+        birthYear: 2004,
+        hometown: "Hải Phòng",
+        measurements: "83 - 57 - 88",
+        image: "https://images.pexels.com/photos/1036623/pexels-photo-1036623.jpeg?auto=compress&cs=tinysrgb&w=400"
+      },
+      {
+        id: "g5",
+        name: "Hoàng Thảo Vy",
+        birthYear: 2000,
+        hometown: "Bắc Ninh",
+        measurements: "87 - 60 - 91",
+        image: "https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&cs=tinysrgb&w=400"
+      },
+      {
+        id: "g6",
+        name: "Đỗ Thanh Trúc",
+        birthYear: 2002,
+        hometown: "Cần Thơ",
+        measurements: "85 - 59 - 90",
+        image: "https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=400"
+      },
+      {
+        id: "g7",
+        name: "Vũ Mai Phương",
+        birthYear: 2003,
+        hometown: "Quảng Ninh",
+        measurements: "86 - 58 - 89",
+        image: "https://images.pexels.com/photos/1858175/pexels-photo-1858175.jpeg?auto=compress&cs=tinysrgb&w=400"
+      },
+      {
+        id: "g8",
+        name: "Bùi Hà My",
+        birthYear: 2001,
+        hometown: "Nghệ An",
+        measurements: "89 - 62 - 93",
+        image: "https://images.pexels.com/photos/1542085/pexels-photo-1542085.jpeg?auto=compress&cs=tinysrgb&w=400"
+      },
+      {
+        id: "g9",
+        name: "Đặng Quỳnh Chi",
+        birthYear: 2004,
+        hometown: "Thái Nguyên",
+        measurements: "84 - 58 - 88",
+        image: "https://images.pexels.com/photos/1845534/pexels-photo-1845534.jpeg?auto=compress&cs=tinysrgb&w=400"
+      },
+      {
+        id: "g10",
+        name: "Ngô Tường Vi",
+        birthYear: 2002,
+        hometown: "Lâm Đồng",
+        measurements: "85 - 59 - 91",
+        image: "https://images.pexels.com/photos/2726111/pexels-photo-2726111.jpeg?auto=compress&cs=tinysrgb&w=400"
+      }
+    ];
+
+    const CURRENT_YEAR = new Date().getFullYear();
+    const STORAGE_KEY = "profile_checks_10_v3";
+
+    function loadSavedChecks() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === "object" ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    let savedChecks = loadSavedChecks();
+    let currentPage = 1;
+
+    const grid = document.getElementById("peopleGrid");
+    const paginationEl = document.getElementById("pagination");
+    const searchInput = document.getElementById("searchInput");
+    const resetAllBtn = document.getElementById("resetAllBtn");
+
+    function escapeHtml(text) {
+      return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function ensurePersonState(personId) {
+      if (!savedChecks[personId] || typeof savedChecks[personId] !== "object") {
+        savedChecks[personId] = {
+          items: {},
+          evaluated: false,
+          customNote: ""
+        };
+      }
+      if (!savedChecks[personId].items || typeof savedChecks[personId].items !== "object") {
+        savedChecks[personId].items = {};
+      }
+      if (typeof savedChecks[personId].evaluated !== "boolean") {
+        savedChecks[personId].evaluated = false;
+      }
+      if (typeof savedChecks[personId].customNote !== "string") {
+        savedChecks[personId].customNote = "";
+      }
+      return savedChecks[personId];
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedChecks));
+      } catch (e) {}
+    }
+
+    function getFilteredPeople() {
+      const kw = searchInput.value.trim().toLowerCase();
+      if (!kw) return people;
+      return people.filter(
+        (p) =>
+          p.name.toLowerCase().includes(kw) ||
+          p.hometown.toLowerCase().includes(kw) ||
+          String(p.birthYear).includes(kw)
+      );
+    }
+
+    function buildTasteDescription(selectedLabels, person, customNote) {
+      const traits = selectedLabels.map(
+        (label) => tastePhrasesByCriteria[label] || `thích điểm "${label.toLowerCase()}"`
+      );
+
+      let joinedTraits = "";
+      if (traits.length === 1) {
+        joinedTraits = traits[0];
+      } else if (traits.length === 2) {
+        joinedTraits = `${traits[0]} và ${traits[1]}`;
+      } else {
+        joinedTraits = `${traits.slice(0, -1).join(", ")} và ${traits[traits.length - 1]}`;
+      }
+
+      const extra = customNote.trim()
+        ? ` Ngoài ra, bạn còn thêm ý: "${escapeHtml(customNote.trim())}".`
+        : "";
+
+      return `Với <strong>${escapeHtml(person.name)}</strong>, qua các tiêu chí đã chọn, bạn là người <strong>${escapeHtml(joinedTraits)}</strong>.${extra}`;
+    }
+
+    function renderCards(pageItems) {
+      if (pageItems.length === 0) {
+        grid.innerHTML = `<p style="grid-column: 1 / -1; text-align: center; color: #6b7280;">Không tìm thấy hồ sơ phù hợp.</p>`;
+        return;
+      }
+
+      grid.innerHTML = pageItems
+        .map((person) => {
+          const age = CURRENT_YEAR - person.birthYear;
+          const state = ensurePersonState(person.id);
+          const checks = state.items;
+          const selectedLabels = [];
+          let checkedCount = 0;
+
+          const checksHTML = criteriaList
+            .map((label, idx) => {
+              const active = !!checks[idx];
+              if (active) {
+                checkedCount++;
+                selectedLabels.push(label);
+              }
+              return `
+                <label class="check-item ${active ? "checked" : ""}">
+                  <input
+                    type="checkbox"
+                    class="js-check"
+                    data-id="${escapeHtml(person.id)}"
+                    data-idx="${idx}"
+                    ${active ? "checked" : ""}
+                  />
+                  <span>${escapeHtml(label)}</span>
+                </label>
+              `;
+            })
+            .join("");
+
+          const resultHTML = state.evaluated
+            ? `
+              <div class="result-box">
+                <div class="result-title">
+                  <span>Gu của bạn qua đánh giá này</span>
+                  <button type="button" class="btn-hide-result js-hide-eval" data-id="${escapeHtml(person.id)}">Ẩn</button>
+                </div>
+                <p class="js-taste-text">${buildTasteDescription(selectedLabels, person, state.customNote)}</p>
+                <label class="custom-note-label" for="note-${escapeHtml(person.id)}">Tự thêm nhận xét / ý của bạn:</label>
+                <input
+                  id="note-${escapeHtml(person.id)}"
+                  type="text"
+                  class="custom-note-input js-custom-note"
+                  data-id="${escapeHtml(person.id)}"
+                  placeholder="VD: Thích kiểu cười nhẹ, nói chuyện thẳng thắn..."
+                  value="${escapeHtml(state.customNote)}"
+                />
+              </div>
+            `
+            : "";
+
+          const fallbackAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(person.name)}&background=fce7f3&color=be185d&size=240`;
+
+          return `
+            <div class="card">
+              <div class="avatar-wrap">
+                <img
+                  class="avatar"
+                  src="${escapeHtml(person.image)}"
+                  alt="${escapeHtml(person.name)}"
+                  onerror="this.onerror=null;this.src='${fallbackAvatar}';"
+                />
+              </div>
+              <div class="name">${escapeHtml(person.name)}</div>
+              <div class="info-box">
+                <div class="info-row">
+                  <span class="info-label">Tuổi / Năm sinh:</span>
+                  <span class="info-val">${age} tuổi (${person.birthYear})</span>
+                </div>
+                <div class="info-row">
+                  <span class="info-label">Quê quán:</span>
+                  <span class="info-val">${escapeHtml(person.hometown)}</span>
+                </div>
+                <div class="info-row">
+                  <span class="info-label">Số đo 3 vòng:</span>
+                  <span class="info-val highlight">${escapeHtml(person.measurements)}</span>
+                </div>
+              </div>
+              <div class="checklist">${checksHTML}</div>
+              <div class="score-badge">Đạt: ${checkedCount} / ${criteriaList.length} tiêu chí</div>
+              <button type="button" class="btn-eval js-eval-btn" data-id="${escapeHtml(person.id)}">Đánh giá</button>
+              ${resultHTML}
+            </div>
+          `;
+        })
+        .join("");
+
+      grid.querySelectorAll(".js-check").forEach((el) => {
+        el.addEventListener("change", () => {
+          const personId = el.dataset.id;
+          const idx = Number(el.dataset.idx);
+          const state = ensurePersonState(personId);
+          state.items[idx] = el.checked;
+          saveState();
+          updateView();
+        });
+      });
+
+      grid.querySelectorAll(".js-eval-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const personId = btn.dataset.id;
+          const state = ensurePersonState(personId);
+          const hasAny = criteriaList.some((_, idx) => !!state.items[idx]);
+          if (!hasAny) {
+            alert("Bạn hãy tích chọn ít nhất 1 tiêu chí trước khi bấm Đánh giá nhé!");
+            return;
+          }
+          state.evaluated = true;
+          saveState();
+          updateView();
+        });
+      });
+
+      grid.querySelectorAll(".js-hide-eval").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const personId = btn.dataset.id;
+          const state = ensurePersonState(personId);
+          state.evaluated = false;
+          saveState();
+          updateView();
+        });
+      });
+
+      grid.querySelectorAll(".js-custom-note").forEach((input) => {
+        input.addEventListener("input", () => {
+          const personId = input.dataset.id;
+          const person = people.find((p) => p.id === personId);
+          const state = ensurePersonState(personId);
+          state.customNote = input.value;
+          saveState();
+
+          if (person) {
+            const card = input.closest(".card");
+            const tasteEl = card ? card.querySelector(".js-taste-text") : null;
+            if (tasteEl) {
+              const selectedLabels = criteriaList.filter((_, idx) => !!state.items[idx]);
+              tasteEl.innerHTML = buildTasteDescription(selectedLabels, person, state.customNote);
+            }
+          }
+        });
+      });
+    }
+
+    function renderPagination(totalItems) {
+      const totalPages = Math.max(1, Math.ceil(totalItems / ITEMS_PER_PAGE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      let buttonsHTML = `
+        <button type="button" class="page-btn" data-page="${currentPage - 1}" ${currentPage === 1 ? "disabled" : ""}>
+          &laquo;
+        </button>
+      `;
+
+      for (let i = 1; i <= totalPages; i++) {
+        buttonsHTML += `
+          <button
+            type="button"
+            class="page-btn ${i === currentPage ? "active" : ""}"
+            data-page="${i}"
+          >
+            ${i}
+          </button>
+        `;
+      }
+
+      buttonsHTML += `
+        <button type="button" class="page-btn" data-page="${currentPage + 1}" ${currentPage === totalPages ? "disabled" : ""}>
+          &raquo;
+        </button>
+        <div class="jump-box">
+          <span>Trang:</span>
+          <input
+            type="number"
+            id="jumpInput"
+            class="jump-input"
+            min="1"
+            max="${totalPages}"
+            value="${currentPage}"
+          />
+          <button type="button" class="jump-btn" id="jumpBtn">Đi</button>
+          <span>/ ${totalPages}</span>
+        </div>
+      `;
+
+      paginationEl.innerHTML = buttonsHTML;
+
+      paginationEl.querySelectorAll(".page-btn[data-page]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetPage = Number(btn.dataset.page);
+          if (!isNaN(targetPage)) {
+            currentPage = Math.min(Math.max(1, targetPage), totalPages);
+            updateView();
+          }
+        });
+      });
+
+      const jumpInput = document.getElementById("jumpInput");
+      const jumpBtn = document.getElementById("jumpBtn");
+      const triggerJump = () => {
+        const val = parseInt(jumpInput.value, 10);
+        if (!isNaN(val)) {
+          currentPage = Math.min(Math.max(1, val), totalPages);
+          updateView();
+        }
+      };
+
+      if (jumpBtn) jumpBtn.addEventListener("click", triggerJump);
+      if (jumpInput) {
+        jumpInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") triggerJump();
+        });
+      }
+    }
+
+    function updateView() {
+      const filtered = getFilteredPeople();
+      const totalPages = Math.max(1, Math.ceil(filtered.length / ITEMS_PER_PAGE));
+      if (currentPage > totalPages) currentPage = totalPages;
+
+      const startIdx = (currentPage - 1) * ITEMS_PER_PAGE;
+      const pageItems = filtered.slice(startIdx, startIdx + ITEMS_PER_PAGE);
+
+      renderCards(pageItems);
+      renderPagination(filtered.length);
+    }
+
+    resetAllBtn.addEventListener("click", () => {
+      savedChecks = {};
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      updateView();
+    });
+
+    searchInput.addEventListener("input", () => {
+      currentPage = 1;
+      updateView();
+    });
+
+    updateView();
+  </script>
+</body>
+</html>
