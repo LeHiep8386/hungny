@@ -592,7 +592,6 @@
     const ITEMS_PER_PAGE = 4;
     const EXPECTED_TAG = "ny dự kiến";
 
-    // 5 trang ảnh toàn thân tương ứng 5 góc nhìn khác nhau
     const PHOTO_PAGES = [
       {
         key: "front",
@@ -659,6 +658,23 @@
     ];
 
     const basePeople = [
+      {
+        id: "g0",
+        name: "Hoàng Việt Hưng",
+        birthYear: 2003,
+        hometown: "TP. Hải Phòng",
+        measurements: "Đang cập nhật",
+        height: "1m70",
+        bodyType: "Cơ điện tử • Chưa đánh giá",
+        image: "./hung-question.jpg",
+        bodyPhotos: {
+          front: "./hung-question.jpg",
+          back: "https://images.pexels.com/photos/1382731/pexels-photo-1382731.jpeg?auto=compress&cs=tinysrgb&w=900",
+          close: "./hung-question.jpg",
+          far: "https://images.pexels.com/photos/1382734/pexels-photo-1382734.jpeg?auto=compress&cs=tinysrgb&w=900",
+          full: "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=900"
+        }
+      },
       {
         id: "g1",
         name: "Nguyễn Ngọc Anh",
@@ -762,6 +778,7 @@
     ];
 
     const people = basePeople.map((person, idx) => {
+      if (person.bodyPhotos) return person;
       const start = (idx * 5) % ONLINE_PHOTOS_POOL.length;
       const pick = (offset) => ONLINE_PHOTOS_POOL[(start + offset) % ONLINE_PHOTOS_POOL.length];
       return {
@@ -777,7 +794,7 @@
     });
 
     const CURRENT_YEAR = new Date().getFullYear();
-    const STORAGE_KEY = "profile_checks_10_v7";
+    const STORAGE_KEY = "profile_checks_11_v8";
 
     function loadSavedChecks() {
       try {
@@ -792,7 +809,7 @@
     let savedChecks = loadSavedChecks();
     let currentPage = 1;
     let activePersonId = null;
-    let activePhotoIndex = 0; // 0..4 tương ứng 5 trang ảnh toàn thân
+    let activePhotoIndex = 0;
 
     const listView = document.getElementById("listView");
     const singlePhotoView = document.getElementById("singlePhotoView");
