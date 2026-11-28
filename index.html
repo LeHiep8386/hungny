@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Danh Sách Hồ Sơ & Đánh Giá</title>
+  <title>Danh Sách Các Vợ Của Hưng</title>
   <style>
     * {
       box-sizing: border-box;
@@ -115,12 +115,31 @@
       display: block;
     }
 
+    .name-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
     .name {
       font-size: 19px;
       font-weight: 700;
       color: #111827;
       text-align: center;
-      margin-bottom: 6px;
+    }
+
+    .expected-tag {
+      font-size: 12px;
+      font-weight: 600;
+      color: #be185d;
+      background: #fce7f3;
+      border: 1px solid #fbcfe8;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
     }
 
     .info-box {
@@ -358,7 +377,7 @@
 <body>
   <div class="container">
     <div class="header">
-      <h1>Danh Sách Hồ Sơ & Đánh Giá</h1>
+      <h1>Danh Sách Các Vợ Của Hưng</h1>
       <div class="toolbar">
         <input
           type="text"
@@ -376,6 +395,7 @@
 
   <script>
     const ITEMS_PER_PAGE = 4;
+    const EXPECTED_TAG = "ny dự kiến";
 
     const criteriaList = [
       "Gương mặt khả ái",
@@ -475,7 +495,7 @@
     ];
 
     const CURRENT_YEAR = new Date().getFullYear();
-    const STORAGE_KEY = "profile_checks_10_v3";
+    const STORAGE_KEY = "profile_checks_10_v4";
 
     function loadSavedChecks() {
       try {
@@ -536,7 +556,8 @@
         (p) =>
           p.name.toLowerCase().includes(kw) ||
           p.hometown.toLowerCase().includes(kw) ||
-          String(p.birthYear).includes(kw)
+          String(p.birthYear).includes(kw) ||
+          EXPECTED_TAG.toLowerCase().includes(kw)
       );
     }
 
@@ -558,7 +579,7 @@
         ? ` Ngoài ra, bạn còn thêm ý: "${escapeHtml(customNote.trim())}".`
         : "";
 
-      return `Với <strong>${escapeHtml(person.name)}</strong>, qua các tiêu chí đã chọn, bạn là người <strong>${escapeHtml(joinedTraits)}</strong>.${extra}`;
+      return `Với <strong>${escapeHtml(person.name)}</strong> (${escapeHtml(EXPECTED_TAG)}), qua các tiêu chí đã chọn, bạn là người <strong>${escapeHtml(joinedTraits)}</strong>.${extra}`;
     }
 
     function renderCards(pageItems) {
@@ -630,7 +651,10 @@
                   onerror="this.onerror=null;this.src='${fallbackAvatar}';"
                 />
               </div>
-              <div class="name">${escapeHtml(person.name)}</div>
+              <div class="name-row">
+                <div class="name">${escapeHtml(person.name)}</div>
+                <span class="expected-tag">${escapeHtml(EXPECTED_TAG)}</span>
+              </div>
               <div class="info-box">
                 <div class="info-row">
                   <span class="info-label">Tuổi / Năm sinh:</span>
