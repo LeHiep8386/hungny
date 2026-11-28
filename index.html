@@ -323,7 +323,7 @@
       background: #be185d;
     }
 
-    /* TRANG ẢNH ĐƠN LẺ: TRÁI LÀ ẢNH (ẢNH 1 LÀ TOÀN BỘ CV, ẢNH 2->5 LÀ ẢNH VÁY GHÉP MẶT) */
+    /* TRANG ẢNH ĐƠN LẺ: TRÁI LÀ ẢNH, PHẢI LÀ THÔNG TIN / ĐÁNH GIÁ RIÊNG TỪNG ẢNH */
     .single-photo-page {
       max-width: 1220px;
       margin: 0 auto;
@@ -517,10 +517,6 @@
       text-align: right;
     }
 
-    .metric-val.pink {
-      color: #db2777;
-    }
-
     .cv-detail-box {
       background: #f9fafb;
       border: 1px solid #e5e7eb;
@@ -547,28 +543,39 @@
       margin-bottom: 8px;
     }
 
-    .trait-list {
-      list-style: none;
+    .photo-eval-list {
       display: flex;
       flex-direction: column;
-      gap: 7px;
+      gap: 8px;
     }
 
-    .trait-row {
-      padding: 9px 12px;
+    .photo-eval-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      padding: 10px 12px;
       border-radius: 10px;
       background: #f9fafb;
-      border: 1px solid #f3f4f6;
+      border: 1px solid #e5e7eb;
+      cursor: pointer;
       font-size: 13px;
-      line-height: 1.4;
+      line-height: 1.45;
       color: #374151;
     }
 
-    .trait-row.active-trait {
+    .photo-eval-item.checked {
       background: #fdf2f8;
       border-color: #fbcfe8;
       color: #9d174d;
-      font-weight: 600;
+    }
+
+    .photo-eval-item input[type="checkbox"] {
+      width: 16px;
+      height: 16px;
+      margin-top: 2px;
+      accent-color: #db2777;
+      cursor: pointer;
+      flex-shrink: 0;
     }
 
     .taste-note-box {
@@ -613,39 +620,43 @@
     <div class="pagination" id="pagination"></div>
   </div>
 
-  <!-- TRANG ẢNH ĐƠN LẺ: TRÁI LÀ ẢNH (ẢNH 1 LÀ CV, ẢNH 2->5 LÀ ẢNH VÁY GHÉP MẶT) -->
+  <!-- TRANG ẢNH ĐƠN LẺ -->
   <div class="single-photo-page hidden" id="singlePhotoView"></div>
 
   <script>
     const ITEMS_PER_PAGE = 4;
 
     const PHOTO_PAGES = [
-      {
-        key: "p1",
-        pageTitle: "Ảnh 1/5 — Toàn Bộ CV & Chân Dung",
-        bodyNote: "Trang 1 hiển thị toàn bộ ảnh CV kèm đầy đủ thông tin trích từ CV."
-      },
-      {
-        key: "p2",
-        pageTitle: "Ảnh 2/5 — Toàn Thân Váy Ghép Mặt (Góc 1)",
-        bodyNote: "Ảnh toàn thân cô gái mặc váy ghép khuôn mặt từ ảnh chân dung."
-      },
-      {
-        key: "p3",
-        pageTitle: "Ảnh 3/5 — Toàn Thân Váy Ghép Mặt (Góc 2)",
-        bodyNote: "Ảnh toàn thân cô gái mặc váy ghép khuôn mặt từ ảnh chân dung."
-      },
-      {
-        key: "p4",
-        pageTitle: "Ảnh 4/5 — Toàn Thân Váy Ghép Mặt (Góc 3)",
-        bodyNote: "Ảnh toàn thân cô gái mặc váy ghép khuôn mặt từ ảnh chân dung."
-      },
-      {
-        key: "p5",
-        pageTitle: "Ảnh 5/5 — Toàn Thân Váy Ghép Mặt (Góc 4)",
-        bodyNote: "Ảnh toàn thân cô gái mặc váy ghép khuôn mặt từ ảnh chân dung."
-      }
+      { key: "p1", pageTitle: "Ảnh 1/5 — Toàn Bộ CV & Chân Dung", type: "cv" },
+      { key: "p2", pageTitle: "Ảnh 2/5 — Váy Góc 1", type: "dress" },
+      { key: "p3", pageTitle: "Ảnh 3/5 — Váy Góc 2", type: "dress" },
+      { key: "p4", pageTitle: "Ảnh 4/5 — Váy Góc 3", type: "dress" },
+      { key: "p5", pageTitle: "Ảnh 5/5 — Váy Góc 4", type: "dress" }
     ];
+
+    // Tiêu chí đánh giá riêng cho từng ảnh váy (Ảnh 2 -> Ảnh 5)
+    const DRESS_EVAL_CRITERIA_BY_SLOT = {
+      p2: [
+        { label: "Xinh gái", comment: "Gương mặt sáng, nét mặt xinh gái nổi bật trong khung hình." },
+        { label: "Vú to", comment: "Vòng 1 đầy đặn, phần thân trên tạo đường cong rõ nét." },
+        { label: "Chân đẹp", comment: "Đôi chân thon gọn, tỷ lệ thân dưới cân đối." }
+      ],
+      p3: [
+        { label: "Xinh gái", comment: "Thần thái dịu dàng, trông xinh gái và cuốn hút khi bước đi." },
+        { label: "Vú to", comment: "Vòng 1 nở nang, dáng váy ôm nhẹ tôn vòng ngực." },
+        { label: "Chân đẹp", comment: "Đôi chân thẳng và đẹp, bước chân thanh thoát." }
+      ],
+      p4: [
+        { label: "Xinh gái", comment: "Nét xinh gái tự nhiên, ánh nhìn hài hòa với khung cảnh." },
+        { label: "Vú to", comment: "Vòng 1 đầy đặn, vóc dáng nữ tính rõ ràng." },
+        { label: "Chân đẹp", comment: "Chân đẹp, dáng đứng tôn chiều cao và tỷ lệ cơ thể." }
+      ],
+      p5: [
+        { label: "Xinh gái", comment: "Gương mặt xinh gái, tổng thể nhìn tươi tắn và dễ gây chú ý." },
+        { label: "Vú to", comment: "Vòng 1 đầy đặn, phần ngực cân đối với vóc dáng." },
+        { label: "Chân đẹp", comment: "Đôi chân thon đẹp, tạo cảm giác vóc dáng thanh mảnh." }
+      ]
+    };
 
     const criteriaList = [
       "Gương mặt khả ái",
@@ -653,13 +664,6 @@
       "Nói chuyện duyên dáng",
       "Hợp gu / Ấn tượng"
     ];
-
-    const tastePhrasesByCriteria = {
-      "Gương mặt khả ái": "bị thu hút bởi nét dịu dàng, sáng sủa và dễ tạo thiện cảm ngay từ ánh nhìn đầu tiên",
-      "Vóc dáng cân đối": "chú trọng sự hài hòa, khỏe khoắn và vóc dáng gọn gàng",
-      "Nói chuyện duyên dáng": "thích sự khéo léo, cởi mở và cách trò chuyện cuốn hút, không gượng gạo",
-      "Hợp gu / Ấn tượng": "đề cao cảm giác đồng điệu, có điểm nhấn riêng khiến bạn nhớ lâu"
-    };
 
     const ONLINE_PHOTOS_POOL = [
       "https://images.pexels.com/photos/1382731/pexels-photo-1382731.jpeg?auto=compress&cs=tinysrgb&w=900",
@@ -697,13 +701,13 @@
         measurements: "Đang cập nhật",
         height: "1m70",
         bodyType: "Cơ điện tử",
-        image: "./face-question.jpg",
+        image: "./face-question.png",
         bodyPhotos: {
-          p1: "./cv-full.png",
+          p1: "./cv-full.jpg",
           p2: "./dress-1.png",
           p3: "./dress-2.png",
           p4: "./dress-3.png",
-          p5: "./dress-4.png"
+          p5: "./dress-3.png"
         }
       },
       {
@@ -874,7 +878,7 @@
       };
     });
 
-    const STORAGE_KEY = "profile_checks_11_v9";
+    const STORAGE_KEY = "profile_checks_11_v10";
 
     function loadSavedChecks() {
       try {
@@ -911,7 +915,9 @@
         savedChecks[personId] = {
           items: {},
           evaluated: false,
-          customNote: ""
+          customNote: "",
+          photoChecks: {},
+          photoNotes: {}
         };
       }
       if (!savedChecks[personId].items || typeof savedChecks[personId].items !== "object") {
@@ -922,6 +928,12 @@
       }
       if (typeof savedChecks[personId].customNote !== "string") {
         savedChecks[personId].customNote = "";
+      }
+      if (!savedChecks[personId].photoChecks || typeof savedChecks[personId].photoChecks !== "object") {
+        savedChecks[personId].photoChecks = {};
+      }
+      if (!savedChecks[personId].photoNotes || typeof savedChecks[personId].photoNotes !== "object") {
+        savedChecks[personId].photoNotes = {};
       }
       return savedChecks[personId];
     }
@@ -945,28 +957,24 @@
       );
     }
 
-    function buildTasteDescription(selectedLabels, person, customNote) {
-      const traits = selectedLabels.map(
-        (label) => tastePhrasesByCriteria[label] || `thích điểm "${label.toLowerCase()}"`
-      );
+    function buildDressPhotoSummary(slotKey, checkedMap, noteText) {
+      const list = DRESS_EVAL_CRITERIA_BY_SLOT[slotKey] || [];
+      const activeItems = list.filter((_, i) => !!checkedMap[i]);
 
-      let joinedTraits = "";
-      if (traits.length === 1) {
-        joinedTraits = traits[0];
-      } else if (traits.length === 2) {
-        joinedTraits = `${traits[0]} và ${traits[1]}`;
-      } else if (traits.length > 2) {
-        joinedTraits = `${traits.slice(0, -1).join(", ")} và ${traits[traits.length - 1]}`;
+      const parts = [];
+      if (activeItems.length > 0) {
+        const names = activeItems.map((it) => it.label.toLowerCase()).join(", ");
+        const details = activeItems.map((it) => it.comment).join(" ");
+        parts.push(`Đánh giá ảnh này: <strong>${escapeHtml(names)}</strong>. ${escapeHtml(details)}`);
+      } else {
+        parts.push("Chưa tích tiêu chí nào cho ảnh này — hãy tích chọn <em>xinh gái</em>, <em>vú to</em> hoặc <em>chân đẹp</em> bên trên.");
       }
 
-      const baseTaste = joinedTraits
-        ? `Qua các tiêu chí đã chọn, bạn là người <strong>${escapeHtml(joinedTraits)}</strong>.`
-        : "";
-      const extra = customNote.trim()
-        ? ` Ghi chú thêm: "${escapeHtml(customNote.trim())}".`
-        : "";
+      if (noteText && noteText.trim()) {
+        parts.push(`Ghi chú riêng cho ảnh này: "${escapeHtml(noteText.trim())}".`);
+      }
 
-      return `${baseTaste}${extra}` || "Chưa có nhận xét bổ sung.";
+      return parts.join(" ");
     }
 
     function openSinglePhotoPage(personId, photoIdx = 0, pushHistory = true) {
@@ -1007,7 +1015,7 @@
       updateView();
     }
 
-    function renderCvDetailsBlock(person) {
+    function renderCvPageRightPanel(person) {
       if (person.id !== "g0") {
         return `
           <div class="body-metrics-card">
@@ -1025,7 +1033,7 @@
             </div>
             <div class="metric-item">
               <span class="metric-label">Số đo 3 vòng:</span>
-              <span class="metric-val pink">${escapeHtml(person.measurements)}</span>
+              <span class="metric-val">${escapeHtml(person.measurements)}</span>
             </div>
           </div>
         `;
@@ -1060,7 +1068,7 @@
         </div>
 
         <div class="cv-detail-box">
-          <h4>Thông tin chi tiết trong CV</h4>
+          <h4>Thông tin trong CV</h4>
           <p><strong>Mục tiêu nghề nghiệp:</strong> ${escapeHtml(person.careerGoal)}</p>
           <p><strong>Học vấn:</strong> ${escapeHtml(person.education)}</p>
           <p><strong>Kinh nghiệm làm việc:</strong> ${escapeHtml(person.experience)}</p>
@@ -1070,14 +1078,66 @@
       `;
     }
 
+    function renderDressPageRightPanel(person, pageMeta, state) {
+      const slotKey = pageMeta.key;
+      const slotCriteria = DRESS_EVAL_CRITERIA_BY_SLOT[slotKey] || [];
+      if (!state.photoChecks[slotKey] || typeof state.photoChecks[slotKey] !== "object") {
+        state.photoChecks[slotKey] = {};
+      }
+      if (typeof state.photoNotes[slotKey] !== "string") {
+        state.photoNotes[slotKey] = "";
+      }
+
+      const checkedMap = state.photoChecks[slotKey];
+      const noteText = state.photoNotes[slotKey];
+
+      const checksHTML = slotCriteria
+        .map((item, idx) => {
+          const isChecked = !!checkedMap[idx];
+          return `
+            <label class="photo-eval-item ${isChecked ? "checked" : ""}">
+              <input
+                type="checkbox"
+                class="js-dress-check"
+                data-slot="${escapeHtml(slotKey)}"
+                data-idx="${idx}"
+                ${isChecked ? "checked" : ""}
+              />
+              <div>
+                <div><strong>${escapeHtml(item.label)}</strong></div>
+                <div style="font-size:12px;margin-top:2px;opacity:0.9;">${escapeHtml(item.comment)}</div>
+              </div>
+            </label>
+          `;
+        })
+        .join("");
+
+      return `
+        <div class="traits-section">
+          <h3>Đánh giá riêng cho ${escapeHtml(pageMeta.pageTitle)}</h3>
+          <div class="photo-eval-list">${checksHTML}</div>
+        </div>
+
+        <div class="taste-note-box">
+          <p id="dressPhotoSummary">${buildDressPhotoSummary(slotKey, checkedMap, noteText)}</p>
+          <input
+            type="text"
+            id="dressPhotoNoteInput"
+            class="note-input"
+            placeholder="Nhập nhận xét riêng cho ảnh này (VD: xinh gái, vú to, chân đẹp...)"
+            value="${escapeHtml(noteText)}"
+          />
+        </div>
+      `;
+    }
+
     function renderSinglePhotoPage(person, idx) {
       const pageMeta = PHOTO_PAGES[idx] || PHOTO_PAGES[0];
       const photoUrl = (person.bodyPhotos && person.bodyPhotos[pageMeta.key]) || person.image;
       const state = ensurePersonState(person.id);
-      const selectedLabels = criteriaList.filter((_, cIdx) => !!state.items[cIdx]);
       const displayName = person.detailName || person.cardName;
       const fallbackPhoto = `https://ui-avatars.com/api/?name=${encodeURIComponent(displayName + " " + pageMeta.pageTitle)}&background=1f2937&color=f9fafb&size=800`;
-      const isDressPhoto = idx >= 1;
+      const isDressPhoto = pageMeta.type === "dress";
 
       const stepPillsHTML = PHOTO_PAGES.map(
         (pMeta, pIdx) => `
@@ -1091,18 +1151,10 @@
         `
       ).join("");
 
-      const traitsHTML = criteriaList
-        .map((label, cIdx) => {
-          const checked = !!state.items[cIdx];
-          const detail = tastePhrasesByCriteria[label] || "";
-          return `
-            <li class="trait-row ${checked ? "active-trait" : ""}">
-              <div>${checked ? "✓ Đã chọn" : "○ Chưa chọn"} — <strong>${escapeHtml(label)}</strong></div>
-              <div style="font-size:12.5px;margin-top:3px;opacity:0.9;">${escapeHtml(detail)}</div>
-            </li>
-          `;
-        })
-        .join("");
+      const rightPanelContent =
+        pageMeta.type === "cv"
+          ? renderCvPageRightPanel(person)
+          : renderDressPageRightPanel(person, pageMeta, state);
 
       singlePhotoView.innerHTML = `
         <div class="top-nav">
@@ -1135,27 +1187,7 @@
               </h2>
               <span class="angle-badge">${escapeHtml(pageMeta.pageTitle)}</span>
             </div>
-
-            ${renderCvDetailsBlock(person)}
-
-            <div class="traits-section">
-              <h3>Đặc điểm đánh giá &amp; ấn tượng</h3>
-              <p style="font-size:13.5px;color:#4b5563;margin-bottom:10px;line-height:1.45;">
-                ${escapeHtml(pageMeta.bodyNote)}
-              </p>
-              <ul class="trait-list">${traitsHTML}</ul>
-            </div>
-
-            <div class="taste-note-box">
-              <p id="singleTasteSummary">${buildTasteDescription(selectedLabels, person, state.customNote)}</p>
-              <input
-                type="text"
-                id="singleCustomNote"
-                class="note-input"
-                placeholder="Tự thêm nhận xét / ý của bạn..."
-                value="${escapeHtml(state.customNote)}"
-              />
-            </div>
+            ${rightPanelContent}
           </div>
         </div>
       `;
@@ -1180,16 +1212,33 @@
         });
       });
 
-      const noteEl = document.getElementById("singleCustomNote");
-      if (noteEl) {
-        noteEl.addEventListener("input", () => {
-          state.customNote = noteEl.value;
-          saveState();
-          const summaryEl = document.getElementById("singleTasteSummary");
-          if (summaryEl) {
-            summaryEl.innerHTML = buildTasteDescription(selectedLabels, person, state.customNote);
-          }
+      if (pageMeta.type === "dress") {
+        const slotKey = pageMeta.key;
+
+        singlePhotoView.querySelectorAll(".js-dress-check").forEach((cb) => {
+          cb.addEventListener("change", () => {
+            const cIdx = Number(cb.dataset.idx);
+            state.photoChecks[slotKey][cIdx] = cb.checked;
+            saveState();
+            renderSinglePhotoPage(person, idx);
+          });
         });
+
+        const dressNoteInput = document.getElementById("dressPhotoNoteInput");
+        if (dressNoteInput) {
+          dressNoteInput.addEventListener("input", () => {
+            state.photoNotes[slotKey] = dressNoteInput.value;
+            saveState();
+            const summaryEl = document.getElementById("dressPhotoSummary");
+            if (summaryEl) {
+              summaryEl.innerHTML = buildDressPhotoSummary(
+                slotKey,
+                state.photoChecks[slotKey],
+                state.photoNotes[slotKey]
+              );
+            }
+          });
+        }
       }
     }
 
