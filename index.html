@@ -15,7 +15,7 @@
     body {
       background: #f4f6f9;
       color: #1f2937;
-      padding: 32px 20px;
+      padding: 24px 18px 44px;
     }
 
     .container {
@@ -23,6 +23,11 @@
       margin: 0 auto;
     }
 
+    .hidden {
+      display: none !important;
+    }
+
+    /* TRANG DANH SÁCH CHÍNH */
     .header {
       text-align: center;
       margin-bottom: 24px;
@@ -75,7 +80,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
       gap: 22px;
     }
 
@@ -226,7 +231,7 @@
     .btn-eval {
       margin-top: 10px;
       width: 100%;
-      padding: 9px 14px;
+      padding: 10px 14px;
       border: none;
       border-radius: 10px;
       background: linear-gradient(135deg, #ec4899, #db2777);
@@ -243,146 +248,6 @@
 
     .btn-eval:active {
       transform: scale(0.98);
-    }
-
-    .result-box {
-      margin-top: 12px;
-      width: 100%;
-      background: #fff7ed;
-      border: 1px solid #fed7aa;
-      border-radius: 12px;
-      padding: 12px;
-      font-size: 13.5px;
-      line-height: 1.5;
-      color: #431407;
-    }
-
-    .result-title {
-      font-weight: 700;
-      color: #c2410c;
-      margin-bottom: 6px;
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-
-    .btn-hide-result {
-      border: none;
-      background: transparent;
-      color: #9a3412;
-      font-size: 12px;
-      font-weight: 600;
-      cursor: pointer;
-      text-decoration: underline;
-    }
-
-    .custom-note-label {
-      display: block;
-      margin-top: 8px;
-      font-size: 12px;
-      font-weight: 600;
-      color: #7c2d12;
-      margin-bottom: 4px;
-    }
-
-    .custom-note-input {
-      width: 100%;
-      padding: 7px 9px;
-      border: 1px solid #fdba74;
-      border-radius: 8px;
-      font-size: 13px;
-      background: #fff;
-      color: #1f2937;
-      outline: none;
-    }
-
-    .custom-note-input:focus {
-      border-color: #ea580c;
-    }
-
-    /* KHỐI 5 ẢNH CẢ THÂN HÌNH SAU KHI ĐÁNH GIÁ */
-    .body-gallery-wrap {
-      margin-top: 12px;
-      padding-top: 10px;
-      border-top: 1px dashed #fdba74;
-    }
-
-    .body-gallery-heading {
-      font-size: 12.5px;
-      font-weight: 700;
-      color: #9a3412;
-      margin-bottom: 8px;
-    }
-
-    .angle-tabs {
-      display: flex;
-      gap: 4px;
-      flex-wrap: wrap;
-      margin-bottom: 8px;
-    }
-
-    .angle-tab {
-      border: 1px solid #fdba74;
-      background: #fff;
-      color: #9a3412;
-      font-size: 11.5px;
-      font-weight: 600;
-      padding: 3px 7px;
-      border-radius: 6px;
-      cursor: pointer;
-    }
-
-    .angle-tab.active {
-      background: #ea580c;
-      border-color: #ea580c;
-      color: #fff;
-    }
-
-    .featured-body-photo {
-      width: 100%;
-      height: 190px;
-      object-fit: cover;
-      border-radius: 10px;
-      border: 1px solid #fed7aa;
-      background: #ffedd5;
-      display: block;
-      margin-bottom: 8px;
-    }
-
-    .five-thumbs {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 5px;
-    }
-
-    .thumb-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 2px;
-      cursor: pointer;
-    }
-
-    .thumb-img {
-      width: 100%;
-      height: 44px;
-      object-fit: cover;
-      border-radius: 6px;
-      border: 2px solid transparent;
-      background: #ffedd5;
-      display: block;
-    }
-
-    .thumb-item.active .thumb-img {
-      border-color: #ea580c;
-    }
-
-    .thumb-label {
-      font-size: 10px;
-      font-weight: 600;
-      color: #7c2d12;
-      text-align: center;
-      line-height: 1.1;
     }
 
     .pagination {
@@ -457,10 +322,252 @@
     .jump-btn:hover {
       background: #be185d;
     }
+
+    /* TRANG ẢNH TOÀN THÂN ĐƠN LẺ: TRÁI LÀ ẢNH TOÀN BỘ, PHẢI LÀ ĐẶC ĐIỂM THÂN THỂ */
+    .single-photo-page {
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .top-nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .btn-back {
+      padding: 10px 16px;
+      border: 1px solid #d1d5db;
+      border-radius: 10px;
+      background: #fff;
+      color: #111827;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .btn-back:hover {
+      border-color: #db2777;
+      color: #db2777;
+      background: #fdf2f8;
+    }
+
+    .page-indicator-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .angle-step-btn {
+      padding: 8px 13px;
+      border: 1px solid #d1d5db;
+      border-radius: 999px;
+      background: #fff;
+      color: #374151;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .angle-step-btn:hover {
+      border-color: #db2777;
+      color: #db2777;
+    }
+
+    .angle-step-btn.active {
+      background: #db2777;
+      border-color: #db2777;
+      color: #fff;
+    }
+
+    .split-stage {
+      display: grid;
+      grid-template-columns: minmax(320px, 1.15fr) minmax(300px, 0.85fr);
+      gap: 24px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 860px) {
+      .split-stage {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .left-full-photo-panel {
+      background: #111827;
+      border-radius: 20px;
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      min-height: 78vh;
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.14);
+    }
+
+    .full-body-frame {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      border-radius: 14px;
+      background: #1f2937;
+    }
+
+    .full-body-frame img {
+      width: 100%;
+      height: 100%;
+      max-height: 72vh;
+      object-fit: cover;
+      object-position: center top;
+      display: block;
+    }
+
+    .photo-pager-bar {
+      margin-top: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      color: #f9fafb;
+      font-size: 14px;
+      font-weight: 600;
+    }
+
+    .btn-step {
+      padding: 9px 15px;
+      border: none;
+      border-radius: 10px;
+      background: #ec4899;
+      color: #fff;
+      font-weight: 600;
+      font-size: 13.5px;
+      cursor: pointer;
+    }
+
+    .btn-step:hover {
+      background: #db2777;
+    }
+
+    .right-body-traits-panel {
+      background: #fff;
+      border-radius: 20px;
+      padding: 24px 22px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .person-header-line h2 {
+      font-size: 24px;
+      color: #111827;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .angle-badge {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: #fce7f3;
+      color: #9d174d;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    .body-metrics-card {
+      background: #fdf2f8;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 14px;
+    }
+
+    .metric-item {
+      display: flex;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .metric-label {
+      color: #6b7280;
+    }
+
+    .metric-val {
+      font-weight: 700;
+      color: #111827;
+      text-align: right;
+    }
+
+    .metric-val.pink {
+      color: #db2777;
+    }
+
+    .traits-section h3 {
+      font-size: 16px;
+      color: #111827;
+      margin-bottom: 10px;
+    }
+
+    .trait-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .trait-row {
+      padding: 10px 12px;
+      border-radius: 10px;
+      background: #f9fafb;
+      border: 1px solid #f3f4f6;
+      font-size: 13.5px;
+      line-height: 1.45;
+      color: #374151;
+    }
+
+    .trait-row.active-trait {
+      background: #fdf2f8;
+      border-color: #fbcfe8;
+      color: #9d174d;
+      font-weight: 600;
+    }
+
+    .taste-note-box {
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #431407;
+    }
+
+    .note-input {
+      margin-top: 8px;
+      width: 100%;
+      padding: 8px 10px;
+      border: 1px solid #fdba74;
+      border-radius: 8px;
+      font-size: 13px;
+      background: #fff;
+      outline: none;
+    }
   </style>
 </head>
 <body>
-  <div class="container">
+  <!-- TRANG DANH SÁCH CHÍNH -->
+  <div class="container" id="listView">
     <div class="header">
       <h1>Danh Sách Các Vợ Của Hưng</h1>
       <div class="toolbar">
@@ -478,17 +585,40 @@
     <div class="pagination" id="pagination"></div>
   </div>
 
+  <!-- TRANG ẢNH TOÀN THÂN (MỖI ẢNH 1 TRANG, TRÁI ẢNH - PHẢI ĐẶC ĐIỂM THÂN THỂ) -->
+  <div class="single-photo-page hidden" id="singlePhotoView"></div>
+
   <script>
     const ITEMS_PER_PAGE = 4;
     const EXPECTED_TAG = "ny dự kiến";
 
-    // 5 góc chụp cả thân hình đúng thứ tự bạn yêu cầu
-    const BODY_ANGLES = [
-      { key: "front", label: "Trước" },
-      { key: "back", label: "Sau" },
-      { key: "close", label: "Gần" },
-      { key: "far", label: "Xa" },
-      { key: "full", label: "Toàn thể" }
+    // 5 trang ảnh toàn thân tương ứng 5 góc nhìn khác nhau
+    const PHOTO_PAGES = [
+      {
+        key: "front",
+        pageTitle: "Trang 1/5 — Góc Trước Toàn Thân",
+        bodyNote: "Nhìn trực diện cả người: tỷ lệ thân trên và thân dưới cân đối, dáng đứng thẳng và tự nhiên."
+      },
+      {
+        key: "back",
+        pageTitle: "Trang 2/5 — Góc Sau Toàn Thân",
+        bodyNote: "Nhìn từ phía sau toàn thân: đường nét lưng, eo và độ thon gọn của phần thân sau."
+      },
+      {
+        key: "close",
+        pageTitle: "Trang 3/5 — Góc Gần Toàn Thân",
+        bodyNote: "Khung hình gần hơn: rõ thần thái gương mặt, bờ vai, cổ và vóc dáng phần thân trên."
+      },
+      {
+        key: "far",
+        pageTitle: "Trang 4/5 — Góc Xa Toàn Thân",
+        bodyNote: "Khung hình rộng/xa: nhìn tổng thể vóc dáng hòa vào không gian và bước đi tự nhiên."
+      },
+      {
+        key: "full",
+        pageTitle: "Trang 5/5 — Toàn Thể Từ Đầu Đến Chân",
+        bodyNote: "Bao quát trọn vẹn toàn thân từ đầu tới chân để đánh giá chiều cao và tỷ lệ cơ thể."
+      }
     ];
 
     const criteriaList = [
@@ -505,21 +635,39 @@
       "Hợp gu / Ấn tượng": "đề cao cảm giác đồng điệu, có điểm nhấn riêng khiến bạn nhớ lâu"
     };
 
-    const people = [
+    const ONLINE_PHOTOS_POOL = [
+      "https://images.pexels.com/photos/1382731/pexels-photo-1382731.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/1382734/pexels-photo-1382734.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/1036623/pexels-photo-1036623.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/1858175/pexels-photo-1858175.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/1542085/pexels-photo-1542085.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/1845534/pexels-photo-1845534.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/2726111/pexels-photo-2726111.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/1462637/pexels-photo-1462637.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/1689731/pexels-photo-1689731.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/1758144/pexels-photo-1758144.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/1926769/pexels-photo-1926769.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/2065195/pexels-photo-2065195.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/247204/pexels-photo-247204.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/1065084/pexels-photo-1065084.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/1181686/pexels-photo-1181686.jpeg?auto=compress&cs=tinysrgb&w=900",
+      "https://images.pexels.com/photos/1587009/pexels-photo-1587009.jpeg?auto=compress&cs=tinysrgb&w=900"
+    ];
+
+    const basePeople = [
       {
         id: "g1",
         name: "Nguyễn Ngọc Anh",
         birthYear: 2002,
         hometown: "Hà Nội",
         measurements: "86 - 60 - 90",
-        image: "https://images.pexels.com/photos/1382731/pexels-photo-1382731.jpeg?auto=compress&cs=tinysrgb&w=400",
-        bodyPhotos: {
-          front: "https://images.pexels.com/photos/1382731/pexels-photo-1382731.jpeg?auto=compress&cs=tinysrgb&w=600",
-          back: "https://images.pexels.com/photos/1382734/pexels-photo-1382734.jpeg?auto=compress&cs=tinysrgb&w=600",
-          close: "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=600",
-          far: "https://images.pexels.com/photos/1036623/pexels-photo-1036623.jpeg?auto=compress&cs=tinysrgb&w=600",
-          full: "https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&cs=tinysrgb&w=600"
-        }
+        height: "1m65",
+        bodyType: "Mảnh mai, cân đối",
+        image: "https://images.pexels.com/photos/1382731/pexels-photo-1382731.jpeg?auto=compress&cs=tinysrgb&w=400"
       },
       {
         id: "g2",
@@ -527,14 +675,9 @@
         birthYear: 2003,
         hometown: "TP. Hồ Chí Minh",
         measurements: "84 - 58 - 89",
-        image: "https://images.pexels.com/photos/1382734/pexels-photo-1382734.jpeg?auto=compress&cs=tinysrgb&w=400",
-        bodyPhotos: {
-          front: "https://images.pexels.com/photos/1382734/pexels-photo-1382734.jpeg?auto=compress&cs=tinysrgb&w=600",
-          back: "https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=600",
-          close: "https://images.pexels.com/photos/1858175/pexels-photo-1858175.jpeg?auto=compress&cs=tinysrgb&w=600",
-          far: "https://images.pexels.com/photos/1542085/pexels-photo-1542085.jpeg?auto=compress&cs=tinysrgb&w=600",
-          full: "https://images.pexels.com/photos/1845534/pexels-photo-1845534.jpeg?auto=compress&cs=tinysrgb&w=600"
-        }
+        height: "1m63",
+        bodyType: "Thon gọn, nữ tính",
+        image: "https://images.pexels.com/photos/1382734/pexels-photo-1382734.jpeg?auto=compress&cs=tinysrgb&w=400"
       },
       {
         id: "g3",
@@ -542,14 +685,9 @@
         birthYear: 2001,
         hometown: "Đà Nẵng",
         measurements: "88 - 61 - 92",
-        image: "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=400",
-        bodyPhotos: {
-          front: "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=600",
-          back: "https://images.pexels.com/photos/2726111/pexels-photo-2726111.jpeg?auto=compress&cs=tinysrgb&w=600",
-          close: "https://images.pexels.com/photos/1382731/pexels-photo-1382731.jpeg?auto=compress&cs=tinysrgb&w=600",
-          far: "https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&cs=tinysrgb&w=600",
-          full: "https://images.pexels.com/photos/1542085/pexels-photo-1542085.jpeg?auto=compress&cs=tinysrgb&w=600"
-        }
+        height: "1m68",
+        bodyType: "Săn chắc, dáng cao ráo",
+        image: "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=400"
       },
       {
         id: "g4",
@@ -557,14 +695,9 @@
         birthYear: 2004,
         hometown: "Hải Phòng",
         measurements: "83 - 57 - 88",
-        image: "https://images.pexels.com/photos/1036623/pexels-photo-1036623.jpeg?auto=compress&cs=tinysrgb&w=400",
-        bodyPhotos: {
-          front: "https://images.pexels.com/photos/1036623/pexels-photo-1036623.jpeg?auto=compress&cs=tinysrgb&w=600",
-          back: "https://images.pexels.com/photos/1845534/pexels-photo-1845534.jpeg?auto=compress&cs=tinysrgb&w=600",
-          close: "https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=600",
-          far: "https://images.pexels.com/photos/1858175/pexels-photo-1858175.jpeg?auto=compress&cs=tinysrgb&w=600",
-          full: "https://images.pexels.com/photos/2726111/pexels-photo-2726111.jpeg?auto=compress&cs=tinysrgb&w=600"
-        }
+        height: "1m62",
+        bodyType: "Nhỏ nhắn, ưa nhìn",
+        image: "https://images.pexels.com/photos/1036623/pexels-photo-1036623.jpeg?auto=compress&cs=tinysrgb&w=400"
       },
       {
         id: "g5",
@@ -572,14 +705,9 @@
         birthYear: 2000,
         hometown: "Bắc Ninh",
         measurements: "87 - 60 - 91",
-        image: "https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&cs=tinysrgb&w=400",
-        bodyPhotos: {
-          front: "https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&cs=tinysrgb&w=600",
-          back: "https://images.pexels.com/photos/1382734/pexels-photo-1382734.jpeg?auto=compress&cs=tinysrgb&w=600",
-          close: "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=600",
-          far: "https://images.pexels.com/photos/1542085/pexels-photo-1542085.jpeg?auto=compress&cs=tinysrgb&w=600",
-          full: "https://images.pexels.com/photos/1858175/pexels-photo-1858175.jpeg?auto=compress&cs=tinysrgb&w=600"
-        }
+        height: "1m66",
+        bodyType: "Đầy đặn vừa phải, hài hòa",
+        image: "https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&cs=tinysrgb&w=400"
       },
       {
         id: "g6",
@@ -587,14 +715,9 @@
         birthYear: 2002,
         hometown: "Cần Thơ",
         measurements: "85 - 59 - 90",
-        image: "https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=400",
-        bodyPhotos: {
-          front: "https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=600",
-          back: "https://images.pexels.com/photos/1036623/pexels-photo-1036623.jpeg?auto=compress&cs=tinysrgb&w=600",
-          close: "https://images.pexels.com/photos/1382731/pexels-photo-1382731.jpeg?auto=compress&cs=tinysrgb&w=600",
-          far: "https://images.pexels.com/photos/2726111/pexels-photo-2726111.jpeg?auto=compress&cs=tinysrgb&w=600",
-          full: "https://images.pexels.com/photos/1845534/pexels-photo-1845534.jpeg?auto=compress&cs=tinysrgb&w=600"
-        }
+        height: "1m64",
+        bodyType: "Dịu dàng, cân đối",
+        image: "https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=400"
       },
       {
         id: "g7",
@@ -602,14 +725,9 @@
         birthYear: 2003,
         hometown: "Quảng Ninh",
         measurements: "86 - 58 - 89",
-        image: "https://images.pexels.com/photos/1858175/pexels-photo-1858175.jpeg?auto=compress&cs=tinysrgb&w=400",
-        bodyPhotos: {
-          front: "https://images.pexels.com/photos/1858175/pexels-photo-1858175.jpeg?auto=compress&cs=tinysrgb&w=600",
-          back: "https://images.pexels.com/photos/1542085/pexels-photo-1542085.jpeg?auto=compress&cs=tinysrgb&w=600",
-          close: "https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&cs=tinysrgb&w=600",
-          far: "https://images.pexels.com/photos/1382734/pexels-photo-1382734.jpeg?auto=compress&cs=tinysrgb&w=600",
-          full: "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=600"
-        }
+        height: "1m65",
+        bodyType: "Eo thon, vóc dáng hài hòa",
+        image: "https://images.pexels.com/photos/1858175/pexels-photo-1858175.jpeg?auto=compress&cs=tinysrgb&w=400"
       },
       {
         id: "g8",
@@ -617,14 +735,9 @@
         birthYear: 2001,
         hometown: "Nghệ An",
         measurements: "89 - 62 - 93",
-        image: "https://images.pexels.com/photos/1542085/pexels-photo-1542085.jpeg?auto=compress&cs=tinysrgb&w=400",
-        bodyPhotos: {
-          front: "https://images.pexels.com/photos/1542085/pexels-photo-1542085.jpeg?auto=compress&cs=tinysrgb&w=600",
-          back: "https://images.pexels.com/photos/1845534/pexels-photo-1845534.jpeg?auto=compress&cs=tinysrgb&w=600",
-          close: "https://images.pexels.com/photos/1036623/pexels-photo-1036623.jpeg?auto=compress&cs=tinysrgb&w=600",
-          far: "https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=600",
-          full: "https://images.pexels.com/photos/2726111/pexels-photo-2726111.jpeg?auto=compress&cs=tinysrgb&w=600"
-        }
+        height: "1m67",
+        bodyType: "Đường cong rõ nét, khỏe khoắn",
+        image: "https://images.pexels.com/photos/1542085/pexels-photo-1542085.jpeg?auto=compress&cs=tinysrgb&w=400"
       },
       {
         id: "g9",
@@ -632,14 +745,9 @@
         birthYear: 2004,
         hometown: "Thái Nguyên",
         measurements: "84 - 58 - 88",
-        image: "https://images.pexels.com/photos/1845534/pexels-photo-1845534.jpeg?auto=compress&cs=tinysrgb&w=400",
-        bodyPhotos: {
-          front: "https://images.pexels.com/photos/1845534/pexels-photo-1845534.jpeg?auto=compress&cs=tinysrgb&w=600",
-          back: "https://images.pexels.com/photos/2726111/pexels-photo-2726111.jpeg?auto=compress&cs=tinysrgb&w=600",
-          close: "https://images.pexels.com/photos/1382734/pexels-photo-1382734.jpeg?auto=compress&cs=tinysrgb&w=600",
-          far: "https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&cs=tinysrgb&w=600",
-          full: "https://images.pexels.com/photos/1858175/pexels-photo-1858175.jpeg?auto=compress&cs=tinysrgb&w=600"
-        }
+        height: "1m63",
+        bodyType: "Gọn gàng, trẻ trung",
+        image: "https://images.pexels.com/photos/1845534/pexels-photo-1845534.jpeg?auto=compress&cs=tinysrgb&w=400"
       },
       {
         id: "g10",
@@ -647,19 +755,29 @@
         birthYear: 2002,
         hometown: "Lâm Đồng",
         measurements: "85 - 59 - 91",
-        image: "https://images.pexels.com/photos/2726111/pexels-photo-2726111.jpeg?auto=compress&cs=tinysrgb&w=400",
-        bodyPhotos: {
-          front: "https://images.pexels.com/photos/2726111/pexels-photo-2726111.jpeg?auto=compress&cs=tinysrgb&w=600",
-          back: "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=600",
-          close: "https://images.pexels.com/photos/1542085/pexels-photo-1542085.jpeg?auto=compress&cs=tinysrgb&w=600",
-          far: "https://images.pexels.com/photos/1382731/pexels-photo-1382731.jpeg?auto=compress&cs=tinysrgb&w=600",
-          full: "https://images.pexels.com/photos/1036623/pexels-photo-1036623.jpeg?auto=compress&cs=tinysrgb&w=600"
-        }
+        height: "1m66",
+        bodyType: "Cân đối, thanh thoát",
+        image: "https://images.pexels.com/photos/2726111/pexels-photo-2726111.jpeg?auto=compress&cs=tinysrgb&w=400"
       }
     ];
 
+    const people = basePeople.map((person, idx) => {
+      const start = (idx * 5) % ONLINE_PHOTOS_POOL.length;
+      const pick = (offset) => ONLINE_PHOTOS_POOL[(start + offset) % ONLINE_PHOTOS_POOL.length];
+      return {
+        ...person,
+        bodyPhotos: {
+          front: person.image.replace("w=400", "w=900"),
+          back: pick(1),
+          close: pick(2),
+          far: pick(3),
+          full: pick(4)
+        }
+      };
+    });
+
     const CURRENT_YEAR = new Date().getFullYear();
-    const STORAGE_KEY = "profile_checks_10_v5";
+    const STORAGE_KEY = "profile_checks_10_v7";
 
     function loadSavedChecks() {
       try {
@@ -673,7 +791,11 @@
 
     let savedChecks = loadSavedChecks();
     let currentPage = 1;
+    let activePersonId = null;
+    let activePhotoIndex = 0; // 0..4 tương ứng 5 trang ảnh toàn thân
 
+    const listView = document.getElementById("listView");
+    const singlePhotoView = document.getElementById("singlePhotoView");
     const grid = document.getElementById("peopleGrid");
     const paginationEl = document.getElementById("pagination");
     const searchInput = document.getElementById("searchInput");
@@ -692,8 +814,7 @@
         savedChecks[personId] = {
           items: {},
           evaluated: false,
-          customNote: "",
-          selectedAngle: "front"
+          customNote: ""
         };
       }
       if (!savedChecks[personId].items || typeof savedChecks[personId].items !== "object") {
@@ -704,10 +825,6 @@
       }
       if (typeof savedChecks[personId].customNote !== "string") {
         savedChecks[personId].customNote = "";
-      }
-      const validKeys = BODY_ANGLES.map((a) => a.key);
-      if (!validKeys.includes(savedChecks[personId].selectedAngle)) {
-        savedChecks[personId].selectedAngle = "front";
       }
       return savedChecks[personId];
     }
@@ -740,74 +857,194 @@
         joinedTraits = traits[0];
       } else if (traits.length === 2) {
         joinedTraits = `${traits[0]} và ${traits[1]}`;
-      } else {
+      } else if (traits.length > 2) {
         joinedTraits = `${traits.slice(0, -1).join(", ")} và ${traits[traits.length - 1]}`;
       }
 
+      const baseTaste = joinedTraits
+        ? `Qua các tiêu chí đã chọn, bạn là người <strong>${escapeHtml(joinedTraits)}</strong>.`
+        : "";
       const extra = customNote.trim()
-        ? ` Ngoài ra, bạn còn thêm ý: "${escapeHtml(customNote.trim())}".`
+        ? ` Ghi chú thêm: "${escapeHtml(customNote.trim())}".`
         : "";
 
-      return `Với <strong>${escapeHtml(person.name)}</strong> (${escapeHtml(EXPECTED_TAG)}), qua các tiêu chí đã chọn, bạn là người <strong>${escapeHtml(joinedTraits)}</strong>.${extra}`;
+      return `${baseTaste}${extra}` || "Chưa có nhận xét bổ sung.";
     }
 
-    function getBodyPhotoUrl(person, angleKey) {
-      const map = person.bodyPhotos || {};
-      return map[angleKey] || person.image;
+    function openSinglePhotoPage(personId, photoIdx = 0, pushHistory = true) {
+      const person = people.find((p) => p.id === personId);
+      if (!person) return;
+
+      activePersonId = personId;
+      activePhotoIndex = Math.min(Math.max(0, photoIdx), PHOTO_PAGES.length - 1);
+
+      if (pushHistory) {
+        try {
+          window.history.pushState(
+            { personId, photoIdx: activePhotoIndex },
+            "",
+            `#${personId}-anh-${activePhotoIndex + 1}`
+          );
+        } catch (e) {}
+      }
+
+      listView.classList.add("hidden");
+      singlePhotoView.classList.remove("hidden");
+      renderSinglePhotoPage(person, activePhotoIndex);
+      window.scrollTo({ top: 0, behavior: "smooth" });
     }
 
-    function renderBodyGallery(person, state) {
-      const activeKey = state.selectedAngle || "front";
-      const activeAngleObj = BODY_ANGLES.find((a) => a.key === activeKey) || BODY_ANGLES[0];
-      const featuredUrl = getBodyPhotoUrl(person, activeKey);
-      const fallbackFeatured = `https://ui-avatars.com/api/?name=${encodeURIComponent(person.name + " " + activeAngleObj.label)}&background=ffedd5&color=9a3412&size=400`;
+    function backToList(pushHistory = true) {
+      activePersonId = null;
+      activePhotoIndex = 0;
 
-      const tabsHTML = BODY_ANGLES.map(
-        (ang) => `
+      if (pushHistory) {
+        try {
+          window.history.pushState({}, "", window.location.pathname + window.location.search);
+        } catch (e) {}
+      }
+
+      singlePhotoView.classList.add("hidden");
+      listView.classList.remove("hidden");
+      updateView();
+    }
+
+    function renderSinglePhotoPage(person, idx) {
+      const pageMeta = PHOTO_PAGES[idx] || PHOTO_PAGES[0];
+      const photoUrl = (person.bodyPhotos && person.bodyPhotos[pageMeta.key]) || person.image;
+      const age = CURRENT_YEAR - person.birthYear;
+      const state = ensurePersonState(person.id);
+      const selectedLabels = criteriaList.filter((_, cIdx) => !!state.items[cIdx]);
+      const fallbackPhoto = `https://ui-avatars.com/api/?name=${encodeURIComponent(person.name + " " + pageMeta.pageTitle)}&background=1f2937&color=f9fafb&size=800`;
+
+      const stepPillsHTML = PHOTO_PAGES.map(
+        (pMeta, pIdx) => `
           <button
             type="button"
-            class="angle-tab js-angle-btn ${ang.key === activeKey ? "active" : ""}"
-            data-id="${escapeHtml(person.id)}"
-            data-angle="${ang.key}"
+            class="angle-step-btn ${pIdx === idx ? "active" : ""}"
+            data-step="${pIdx}"
           >
-            ${escapeHtml(ang.label)}
+            Ảnh ${pIdx + 1}
           </button>
         `
       ).join("");
 
-      const thumbsHTML = BODY_ANGLES.map((ang) => {
-        const thumbUrl = getBodyPhotoUrl(person, ang.key);
-        const fallbackThumb = `https://ui-avatars.com/api/?name=${encodeURIComponent(ang.label)}&background=ffedd5&color=9a3412&size=120`;
-        return `
-          <div
-            class="thumb-item js-angle-btn ${ang.key === activeKey ? "active" : ""}"
-            data-id="${escapeHtml(person.id)}"
-            data-angle="${ang.key}"
-          >
-            <img
-              class="thumb-img"
-              src="${escapeHtml(thumbUrl)}"
-              alt="${escapeHtml(person.name)} - ${escapeHtml(ang.label)}"
-              onerror="this.onerror=null;this.src='${fallbackThumb}';"
-            />
-            <span class="thumb-label">${escapeHtml(ang.label)}</span>
-          </div>
-        `;
-      }).join("");
+      const traitsHTML = criteriaList
+        .map((label, cIdx) => {
+          const checked = !!state.items[cIdx];
+          const detail = tastePhrasesByCriteria[label] || "";
+          return `
+            <li class="trait-row ${checked ? "active-trait" : ""}">
+              <div>${checked ? "✓ Đã chọn" : "○ Chưa chọn"} — <strong>${escapeHtml(label)}</strong></div>
+              <div style="font-size:12.5px;margin-top:3px;opacity:0.9;">${escapeHtml(detail)}</div>
+            </li>
+          `;
+        })
+        .join("");
 
-      return `
-        <div class="body-gallery-wrap">
-          <div class="body-gallery-heading">Ảnh cả thân hình (5 góc — đang xem: ${escapeHtml(activeAngleObj.label)})</div>
-          <div class="angle-tabs">${tabsHTML}</div>
-          <img
-            class="featured-body-photo js-featured-photo"
-            src="${escapeHtml(featuredUrl)}"
-            alt="${escapeHtml(person.name)} - góc ${escapeHtml(activeAngleObj.label)}"
-            onerror="this.onerror=null;this.src='${fallbackFeatured}';"
-          />
-          <div class="five-thumbs">${thumbsHTML}</div>
+      singlePhotoView.innerHTML = `
+        <div class="top-nav">
+          <button type="button" class="btn-back" id="backToListBtn">&larr; Quay lại danh sách</button>
+          <div class="page-indicator-group">${stepPillsHTML}</div>
+        </div>
+
+        <div class="split-stage">
+          <div class="left-full-photo-panel">
+            <div class="full-body-frame">
+              <img
+                src="${escapeHtml(photoUrl)}"
+                alt="${escapeHtml(person.name)} - ${escapeHtml(pageMeta.pageTitle)}"
+                onerror="this.onerror=null;this.src='${fallbackPhoto}';"
+              />
+            </div>
+            <div class="photo-pager-bar">
+              <button type="button" class="btn-step" id="prevPhotoBtn">&larr; Ảnh trước</button>
+              <span>${escapeHtml(pageMeta.pageTitle)}</span>
+              <button type="button" class="btn-step" id="nextPhotoBtn">Ảnh sau &rarr;</button>
+            </div>
+          </div>
+
+          <div class="right-body-traits-panel">
+            <div class="person-header-line">
+              <h2>
+                <span>${escapeHtml(person.name)}</span>
+                <span class="expected-tag">${escapeHtml(EXPECTED_TAG)}</span>
+              </h2>
+              <span class="angle-badge">${escapeHtml(pageMeta.pageTitle)}</span>
+            </div>
+
+            <div class="body-metrics-card">
+              <div class="metric-item">
+                <span class="metric-label">Tuổi / Năm sinh:</span>
+                <span class="metric-val">${age} tuổi (${person.birthYear})</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Quê quán:</span>
+                <span class="metric-val">${escapeHtml(person.hometown)}</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Chiều cao / Dáng:</span>
+                <span class="metric-val">${escapeHtml(person.height)} • ${escapeHtml(person.bodyType)}</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Số đo 3 vòng:</span>
+                <span class="metric-val pink">${escapeHtml(person.measurements)}</span>
+              </div>
+            </div>
+
+            <div class="traits-section">
+              <h3>Đặc điểm đánh giá về thân thể &amp; ấn tượng</h3>
+              <p style="font-size:13.5px;color:#4b5563;margin-bottom:10px;line-height:1.45;">
+                ${escapeHtml(pageMeta.bodyNote)}
+              </p>
+              <ul class="trait-list">${traitsHTML}</ul>
+            </div>
+
+            <div class="taste-note-box">
+              <p id="singleTasteSummary">${buildTasteDescription(selectedLabels, person, state.customNote)}</p>
+              <input
+                type="text"
+                id="singleCustomNote"
+                class="note-input"
+                placeholder="Tự thêm nhận xét / ý của bạn..."
+                value="${escapeHtml(state.customNote)}"
+              />
+            </div>
+          </div>
         </div>
       `;
+
+      document.getElementById("backToListBtn").addEventListener("click", () => {
+        backToList(true);
+      });
+
+      document.getElementById("prevPhotoBtn").addEventListener("click", () => {
+        const prevIdx = (idx - 1 + PHOTO_PAGES.length) % PHOTO_PAGES.length;
+        openSinglePhotoPage(person.id, prevIdx, true);
+      });
+
+      document.getElementById("nextPhotoBtn").addEventListener("click", () => {
+        const nextIdx = (idx + 1) % PHOTO_PAGES.length;
+        openSinglePhotoPage(person.id, nextIdx, true);
+      });
+
+      singlePhotoView.querySelectorAll(".angle-step-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          openSinglePhotoPage(person.id, Number(btn.dataset.step), true);
+        });
+      });
+
+      const noteEl = document.getElementById("singleCustomNote");
+      if (noteEl) {
+        noteEl.addEventListener("input", () => {
+          state.customNote = noteEl.value;
+          saveState();
+          const summaryEl = document.getElementById("singleTasteSummary");
+          if (summaryEl) {
+            summaryEl.innerHTML = buildTasteDescription(selectedLabels, person, state.customNote);
+          }
+        });
+      }
     }
 
     function renderCards(pageItems) {
@@ -821,16 +1058,12 @@
           const age = CURRENT_YEAR - person.birthYear;
           const state = ensurePersonState(person.id);
           const checks = state.items;
-          const selectedLabels = [];
           let checkedCount = 0;
 
           const checksHTML = criteriaList
             .map((label, idx) => {
               const active = !!checks[idx];
-              if (active) {
-                checkedCount++;
-                selectedLabels.push(label);
-              }
+              if (active) checkedCount++;
               return `
                 <label class="check-item ${active ? "checked" : ""}">
                   <input
@@ -845,28 +1078,6 @@
               `;
             })
             .join("");
-
-          const resultHTML = state.evaluated
-            ? `
-              <div class="result-box">
-                <div class="result-title">
-                  <span>Gu của bạn qua đánh giá này</span>
-                  <button type="button" class="btn-hide-result js-hide-eval" data-id="${escapeHtml(person.id)}">Ẩn</button>
-                </div>
-                <p class="js-taste-text">${buildTasteDescription(selectedLabels, person, state.customNote)}</p>
-                <label class="custom-note-label" for="note-${escapeHtml(person.id)}">Tự thêm nhận xét / ý của bạn:</label>
-                <input
-                  id="note-${escapeHtml(person.id)}"
-                  type="text"
-                  class="custom-note-input js-custom-note"
-                  data-id="${escapeHtml(person.id)}"
-                  placeholder="VD: Thích kiểu cười nhẹ, nói chuyện thẳng thắn..."
-                  value="${escapeHtml(state.customNote)}"
-                />
-                ${renderBodyGallery(person, state)}
-              </div>
-            `
-            : "";
 
           const fallbackAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(person.name)}&background=fce7f3&color=be185d&size=240`;
 
@@ -901,7 +1112,6 @@
               <div class="checklist">${checksHTML}</div>
               <div class="score-badge">Đạt: ${checkedCount} / ${criteriaList.length} tiêu chí</div>
               <button type="button" class="btn-eval js-eval-btn" data-id="${escapeHtml(person.id)}">Đánh giá</button>
-              ${resultHTML}
             </div>
           `;
         })
@@ -928,49 +1138,8 @@
             return;
           }
           state.evaluated = true;
-          if (!state.selectedAngle) state.selectedAngle = "front";
           saveState();
-          updateView();
-        });
-      });
-
-      grid.querySelectorAll(".js-hide-eval").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const personId = btn.dataset.id;
-          const state = ensurePersonState(personId);
-          state.evaluated = false;
-          saveState();
-          updateView();
-        });
-      });
-
-      grid.querySelectorAll(".js-angle-btn").forEach((el) => {
-        el.addEventListener("click", () => {
-          const personId = el.dataset.id;
-          const angleKey = el.dataset.angle;
-          const state = ensurePersonState(personId);
-          state.selectedAngle = angleKey;
-          saveState();
-          updateView();
-        });
-      });
-
-      grid.querySelectorAll(".js-custom-note").forEach((input) => {
-        input.addEventListener("input", () => {
-          const personId = input.dataset.id;
-          const person = people.find((p) => p.id === personId);
-          const state = ensurePersonState(personId);
-          state.customNote = input.value;
-          saveState();
-
-          if (person) {
-            const card = input.closest(".card");
-            const tasteEl = card ? card.querySelector(".js-taste-text") : null;
-            if (tasteEl) {
-              const selectedLabels = criteriaList.filter((_, idx) => !!state.items[idx]);
-              tasteEl.innerHTML = buildTasteDescription(selectedLabels, person, state.customNote);
-            }
-          }
+          openSinglePhotoPage(personId, 0, true);
         });
       });
     }
@@ -1069,6 +1238,14 @@
     searchInput.addEventListener("input", () => {
       currentPage = 1;
       updateView();
+    });
+
+    window.addEventListener("popstate", (e) => {
+      if (e.state && e.state.personId) {
+        openSinglePhotoPage(e.state.personId, e.state.photoIdx || 0, false);
+      } else {
+        backToList(false);
+      }
     });
 
     updateView();
