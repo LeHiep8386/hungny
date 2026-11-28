@@ -75,7 +75,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
       gap: 22px;
     }
 
@@ -95,7 +95,6 @@
       box-shadow: 0 10px 24px rgba(0, 0, 0, 0.1);
     }
 
-    /* KHUNG ẢNH TRÒN PHÍA TRÊN */
     .avatar-wrap {
       width: 124px;
       height: 124px;
@@ -124,7 +123,6 @@
       margin-bottom: 6px;
     }
 
-    /* KHỐI THÔNG TIN CHI TIẾT */
     .info-box {
       width: 100%;
       background: #fdf2f8;
@@ -156,7 +154,6 @@
       color: #db2777;
     }
 
-    /* Ô TÍCH ĐÁNH GIÁ */
     .checklist {
       width: 100%;
       border-top: 1px solid #f3f4f6;
@@ -207,7 +204,83 @@
       color: #9d174d;
     }
 
-    /* THANH PHÂN TRANG & NHẬP SỐ TRANG */
+    .btn-eval {
+      margin-top: 10px;
+      width: 100%;
+      padding: 9px 14px;
+      border: none;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #ec4899, #db2777);
+      color: #fff;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      transition: opacity 0.2s, transform 0.15s;
+    }
+
+    .btn-eval:hover {
+      opacity: 0.94;
+    }
+
+    .btn-eval:active {
+      transform: scale(0.98);
+    }
+
+    .result-box {
+      margin-top: 12px;
+      width: 100%;
+      background: #fff7ed;
+      border: 1px solid #fed7aa;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 13.5px;
+      line-height: 1.5;
+      color: #431407;
+    }
+
+    .result-title {
+      font-weight: 700;
+      color: #c2410c;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .btn-hide-result {
+      border: none;
+      background: transparent;
+      color: #9a3412;
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: underline;
+    }
+
+    .custom-note-label {
+      display: block;
+      margin-top: 8px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #7c2d12;
+      margin-bottom: 4px;
+    }
+
+    .custom-note-input {
+      width: 100%;
+      padding: 7px 9px;
+      border: 1px solid #fdba74;
+      border-radius: 8px;
+      font-size: 13px;
+      background: #fff;
+      color: #1f2937;
+      outline: none;
+    }
+
+    .custom-note-input:focus {
+      border-color: #ea580c;
+    }
+
     .pagination {
       margin-top: 32px;
       display: flex;
@@ -293,7 +366,7 @@
           class="search-box"
           placeholder="Tìm theo tên, quê quán hoặc năm sinh..."
         />
-        <button class="btn-reset" onclick="resetAllChecks()">Bỏ tích tất cả</button>
+        <button type="button" class="btn-reset" id="resetAllBtn">Bỏ tích tất cả</button>
       </div>
     </div>
 
@@ -302,10 +375,8 @@
   </div>
 
   <script>
-    // 1. SỐ LƯỢNG HỒ SƠ TRÊN MỖI TRANG (10 người chia 4 người/trang = tự động ra 3 trang)
     const ITEMS_PER_PAGE = 4;
 
-    // 2. CÁC Ô TÍCH ĐÁNH GIÁ
     const criteriaList = [
       "Gương mặt khả ái",
       "Vóc dáng cân đối",
@@ -313,7 +384,13 @@
       "Hợp gu / Ấn tượng"
     ];
 
-    // 3. DỮ LIỆU MẪU 10 NGƯỜI (Tự động lấy ảnh trực tuyến + đầy đủ thông tin)
+    const tastePhrasesByCriteria = {
+      "Gương mặt khả ái": "bị thu hút bởi nét dịu dàng, sáng sủa và dễ tạo thiện cảm ngay từ ánh nhìn đầu tiên",
+      "Vóc dáng cân đối": "chú trọng sự hài hòa, khỏe khoắn và vóc dáng gọn gàng",
+      "Nói chuyện duyên dáng": "thích sự khéo léo, cởi mở và cách trò chuyện cuốn hút, không gượng gạo",
+      "Hợp gu / Ấn tượng": "đề cao cảm giác đồng điệu, có điểm nhấn riêng khiến bạn nhớ lâu"
+    };
+
     const people = [
       {
         id: "g1",
@@ -398,13 +475,59 @@
     ];
 
     const CURRENT_YEAR = new Date().getFullYear();
-    const STORAGE_KEY = "profile_checks_10_v1";
-    let savedChecks = JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+    const STORAGE_KEY = "profile_checks_10_v3";
+
+    function loadSavedChecks() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : {};
+        return parsed && typeof parsed === "object" ? parsed : {};
+      } catch (e) {
+        return {};
+      }
+    }
+
+    let savedChecks = loadSavedChecks();
     let currentPage = 1;
 
     const grid = document.getElementById("peopleGrid");
     const paginationEl = document.getElementById("pagination");
     const searchInput = document.getElementById("searchInput");
+    const resetAllBtn = document.getElementById("resetAllBtn");
+
+    function escapeHtml(text) {
+      return String(text || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    function ensurePersonState(personId) {
+      if (!savedChecks[personId] || typeof savedChecks[personId] !== "object") {
+        savedChecks[personId] = {
+          items: {},
+          evaluated: false,
+          customNote: ""
+        };
+      }
+      if (!savedChecks[personId].items || typeof savedChecks[personId].items !== "object") {
+        savedChecks[personId].items = {};
+      }
+      if (typeof savedChecks[personId].evaluated !== "boolean") {
+        savedChecks[personId].evaluated = false;
+      }
+      if (typeof savedChecks[personId].customNote !== "string") {
+        savedChecks[personId].customNote = "";
+      }
+      return savedChecks[personId];
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(savedChecks));
+      } catch (e) {}
+    }
 
     function getFilteredPeople() {
       const kw = searchInput.value.trim().toLowerCase();
@@ -417,24 +540,25 @@
       );
     }
 
-    function toggleCheck(personId, idx) {
-      if (!savedChecks[personId]) savedChecks[personId] = {};
-      savedChecks[personId][idx] = !savedChecks[personId][idx];
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(savedChecks));
-      updateView();
-    }
+    function buildTasteDescription(selectedLabels, person, customNote) {
+      const traits = selectedLabels.map(
+        (label) => tastePhrasesByCriteria[label] || `thích điểm "${label.toLowerCase()}"`
+      );
 
-    function resetAllChecks() {
-      savedChecks = {};
-      localStorage.removeItem(STORAGE_KEY);
-      updateView();
-    }
+      let joinedTraits = "";
+      if (traits.length === 1) {
+        joinedTraits = traits[0];
+      } else if (traits.length === 2) {
+        joinedTraits = `${traits[0]} và ${traits[1]}`;
+      } else {
+        joinedTraits = `${traits.slice(0, -1).join(", ")} và ${traits[traits.length - 1]}`;
+      }
 
-    function goToPage(page, totalPages) {
-      if (page < 1) page = 1;
-      if (page > totalPages) page = totalPages;
-      currentPage = page;
-      updateView();
+      const extra = customNote.trim()
+        ? ` Ngoài ra, bạn còn thêm ý: "${escapeHtml(customNote.trim())}".`
+        : "";
+
+      return `Với <strong>${escapeHtml(person.name)}</strong>, qua các tiêu chí đã chọn, bạn là người <strong>${escapeHtml(joinedTraits)}</strong>.${extra}`;
     }
 
     function renderCards(pageItems) {
@@ -446,37 +570,67 @@
       grid.innerHTML = pageItems
         .map((person) => {
           const age = CURRENT_YEAR - person.birthYear;
-          const checks = savedChecks[person.id] || {};
+          const state = ensurePersonState(person.id);
+          const checks = state.items;
+          const selectedLabels = [];
           let checkedCount = 0;
 
           const checksHTML = criteriaList
             .map((label, idx) => {
               const active = !!checks[idx];
-              if (active) checkedCount++;
+              if (active) {
+                checkedCount++;
+                selectedLabels.push(label);
+              }
               return `
                 <label class="check-item ${active ? "checked" : ""}">
                   <input
                     type="checkbox"
+                    class="js-check"
+                    data-id="${escapeHtml(person.id)}"
+                    data-idx="${idx}"
                     ${active ? "checked" : ""}
-                    onchange="toggleCheck('${person.id}', ${idx})"
                   />
-                  <span>${label}</span>
+                  <span>${escapeHtml(label)}</span>
                 </label>
               `;
             })
             .join("");
+
+          const resultHTML = state.evaluated
+            ? `
+              <div class="result-box">
+                <div class="result-title">
+                  <span>Gu của bạn qua đánh giá này</span>
+                  <button type="button" class="btn-hide-result js-hide-eval" data-id="${escapeHtml(person.id)}">Ẩn</button>
+                </div>
+                <p class="js-taste-text">${buildTasteDescription(selectedLabels, person, state.customNote)}</p>
+                <label class="custom-note-label" for="note-${escapeHtml(person.id)}">Tự thêm nhận xét / ý của bạn:</label>
+                <input
+                  id="note-${escapeHtml(person.id)}"
+                  type="text"
+                  class="custom-note-input js-custom-note"
+                  data-id="${escapeHtml(person.id)}"
+                  placeholder="VD: Thích kiểu cười nhẹ, nói chuyện thẳng thắn..."
+                  value="${escapeHtml(state.customNote)}"
+                />
+              </div>
+            `
+            : "";
+
+          const fallbackAvatar = `https://ui-avatars.com/api/?name=${encodeURIComponent(person.name)}&background=fce7f3&color=be185d&size=240`;
 
           return `
             <div class="card">
               <div class="avatar-wrap">
                 <img
                   class="avatar"
-                  src="${person.image}"
-                  alt="${person.name}"
-                  onerror="this.src='https://ui-avatars.com/api/?name=${encodeURIComponent(person.name)}&background=fce7f3&color=be185d&size=240'"
+                  src="${escapeHtml(person.image)}"
+                  alt="${escapeHtml(person.name)}"
+                  onerror="this.onerror=null;this.src='${fallbackAvatar}';"
                 />
               </div>
-              <div class="name">${person.name}</div>
+              <div class="name">${escapeHtml(person.name)}</div>
               <div class="info-box">
                 <div class="info-row">
                   <span class="info-label">Tuổi / Năm sinh:</span>
@@ -484,19 +638,76 @@
                 </div>
                 <div class="info-row">
                   <span class="info-label">Quê quán:</span>
-                  <span class="info-val">${person.hometown}</span>
+                  <span class="info-val">${escapeHtml(person.hometown)}</span>
                 </div>
                 <div class="info-row">
                   <span class="info-label">Số đo 3 vòng:</span>
-                  <span class="info-val highlight">${person.measurements}</span>
+                  <span class="info-val highlight">${escapeHtml(person.measurements)}</span>
                 </div>
               </div>
               <div class="checklist">${checksHTML}</div>
               <div class="score-badge">Đạt: ${checkedCount} / ${criteriaList.length} tiêu chí</div>
+              <button type="button" class="btn-eval js-eval-btn" data-id="${escapeHtml(person.id)}">Đánh giá</button>
+              ${resultHTML}
             </div>
           `;
         })
         .join("");
+
+      grid.querySelectorAll(".js-check").forEach((el) => {
+        el.addEventListener("change", () => {
+          const personId = el.dataset.id;
+          const idx = Number(el.dataset.idx);
+          const state = ensurePersonState(personId);
+          state.items[idx] = el.checked;
+          saveState();
+          updateView();
+        });
+      });
+
+      grid.querySelectorAll(".js-eval-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const personId = btn.dataset.id;
+          const state = ensurePersonState(personId);
+          const hasAny = criteriaList.some((_, idx) => !!state.items[idx]);
+          if (!hasAny) {
+            alert("Bạn hãy tích chọn ít nhất 1 tiêu chí trước khi bấm Đánh giá nhé!");
+            return;
+          }
+          state.evaluated = true;
+          saveState();
+          updateView();
+        });
+      });
+
+      grid.querySelectorAll(".js-hide-eval").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const personId = btn.dataset.id;
+          const state = ensurePersonState(personId);
+          state.evaluated = false;
+          saveState();
+          updateView();
+        });
+      });
+
+      grid.querySelectorAll(".js-custom-note").forEach((input) => {
+        input.addEventListener("input", () => {
+          const personId = input.dataset.id;
+          const person = people.find((p) => p.id === personId);
+          const state = ensurePersonState(personId);
+          state.customNote = input.value;
+          saveState();
+
+          if (person) {
+            const card = input.closest(".card");
+            const tasteEl = card ? card.querySelector(".js-taste-text") : null;
+            if (tasteEl) {
+              const selectedLabels = criteriaList.filter((_, idx) => !!state.items[idx]);
+              tasteEl.innerHTML = buildTasteDescription(selectedLabels, person, state.customNote);
+            }
+          }
+        });
+      });
     }
 
     function renderPagination(totalItems) {
@@ -504,7 +715,7 @@
       if (currentPage > totalPages) currentPage = totalPages;
 
       let buttonsHTML = `
-        <button class="page-btn" onclick="goToPage(${currentPage - 1}, ${totalPages})" ${currentPage === 1 ? "disabled" : ""}>
+        <button type="button" class="page-btn" data-page="${currentPage - 1}" ${currentPage === 1 ? "disabled" : ""}>
           &laquo;
         </button>
       `;
@@ -512,8 +723,9 @@
       for (let i = 1; i <= totalPages; i++) {
         buttonsHTML += `
           <button
+            type="button"
             class="page-btn ${i === currentPage ? "active" : ""}"
-            onclick="goToPage(${i}, ${totalPages})"
+            data-page="${i}"
           >
             ${i}
           </button>
@@ -521,7 +733,7 @@
       }
 
       buttonsHTML += `
-        <button class="page-btn" onclick="goToPage(${currentPage + 1}, ${totalPages})" ${currentPage === totalPages ? "disabled" : ""}>
+        <button type="button" class="page-btn" data-page="${currentPage + 1}" ${currentPage === totalPages ? "disabled" : ""}>
           &raquo;
         </button>
         <div class="jump-box">
@@ -533,21 +745,39 @@
             min="1"
             max="${totalPages}"
             value="${currentPage}"
-            onkeydown="if(event.key==='Enter') handleJump(${totalPages})"
           />
-          <button class="jump-btn" onclick="handleJump(${totalPages})">Đi</button>
+          <button type="button" class="jump-btn" id="jumpBtn">Đi</button>
           <span>/ ${totalPages}</span>
         </div>
       `;
 
       paginationEl.innerHTML = buttonsHTML;
-    }
 
-    function handleJump(totalPages) {
-      const input = document.getElementById("jumpInput");
-      const val = parseInt(input.value, 10);
-      if (!isNaN(val)) {
-        goToPage(val, totalPages);
+      paginationEl.querySelectorAll(".page-btn[data-page]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const targetPage = Number(btn.dataset.page);
+          if (!isNaN(targetPage)) {
+            currentPage = Math.min(Math.max(1, targetPage), totalPages);
+            updateView();
+          }
+        });
+      });
+
+      const jumpInput = document.getElementById("jumpInput");
+      const jumpBtn = document.getElementById("jumpBtn");
+      const triggerJump = () => {
+        const val = parseInt(jumpInput.value, 10);
+        if (!isNaN(val)) {
+          currentPage = Math.min(Math.max(1, val), totalPages);
+          updateView();
+        }
+      };
+
+      if (jumpBtn) jumpBtn.addEventListener("click", triggerJump);
+      if (jumpInput) {
+        jumpInput.addEventListener("keydown", (e) => {
+          if (e.key === "Enter") triggerJump();
+        });
       }
     }
 
@@ -562,6 +792,14 @@
       renderCards(pageItems);
       renderPagination(filtered.length);
     }
+
+    resetAllBtn.addEventListener("click", () => {
+      savedChecks = {};
+      try {
+        localStorage.removeItem(STORAGE_KEY);
+      } catch (e) {}
+      updateView();
+    });
 
     searchInput.addEventListener("input", () => {
       currentPage = 1;
