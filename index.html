@@ -75,7 +75,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(275px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
       gap: 22px;
     }
 
@@ -300,6 +300,91 @@
       border-color: #ea580c;
     }
 
+    /* KHỐI 5 ẢNH CẢ THÂN HÌNH SAU KHI ĐÁNH GIÁ */
+    .body-gallery-wrap {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px dashed #fdba74;
+    }
+
+    .body-gallery-heading {
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #9a3412;
+      margin-bottom: 8px;
+    }
+
+    .angle-tabs {
+      display: flex;
+      gap: 4px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .angle-tab {
+      border: 1px solid #fdba74;
+      background: #fff;
+      color: #9a3412;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 3px 7px;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+
+    .angle-tab.active {
+      background: #ea580c;
+      border-color: #ea580c;
+      color: #fff;
+    }
+
+    .featured-body-photo {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-radius: 10px;
+      border: 1px solid #fed7aa;
+      background: #ffedd5;
+      display: block;
+      margin-bottom: 8px;
+    }
+
+    .five-thumbs {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 5px;
+    }
+
+    .thumb-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      cursor: pointer;
+    }
+
+    .thumb-img {
+      width: 100%;
+      height: 44px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 2px solid transparent;
+      background: #ffedd5;
+      display: block;
+    }
+
+    .thumb-item.active .thumb-img {
+      border-color: #ea580c;
+    }
+
+    .thumb-label {
+      font-size: 10px;
+      font-weight: 600;
+      color: #7c2d12;
+      text-align: center;
+      line-height: 1.1;
+    }
+
     .pagination {
       margin-top: 32px;
       display: flex;
@@ -397,6 +482,15 @@
     const ITEMS_PER_PAGE = 4;
     const EXPECTED_TAG = "ny dự kiến";
 
+    // 5 góc chụp cả thân hình đúng thứ tự bạn yêu cầu
+    const BODY_ANGLES = [
+      { key: "front", label: "Trước" },
+      { key: "back", label: "Sau" },
+      { key: "close", label: "Gần" },
+      { key: "far", label: "Xa" },
+      { key: "full", label: "Toàn thể" }
+    ];
+
     const criteriaList = [
       "Gương mặt khả ái",
       "Vóc dáng cân đối",
@@ -418,7 +512,14 @@
         birthYear: 2002,
         hometown: "Hà Nội",
         measurements: "86 - 60 - 90",
-        image: "https://images.pexels.com/photos/1382731/pexels-photo-1382731.jpeg?auto=compress&cs=tinysrgb&w=400"
+        image: "https://images.pexels.com/photos/1382731/pexels-photo-1382731.jpeg?auto=compress&cs=tinysrgb&w=400",
+        bodyPhotos: {
+          front: "https://images.pexels.com/photos/1382731/pexels-photo-1382731.jpeg?auto=compress&cs=tinysrgb&w=600",
+          back: "https://images.pexels.com/photos/1382734/pexels-photo-1382734.jpeg?auto=compress&cs=tinysrgb&w=600",
+          close: "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=600",
+          far: "https://images.pexels.com/photos/1036623/pexels-photo-1036623.jpeg?auto=compress&cs=tinysrgb&w=600",
+          full: "https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&cs=tinysrgb&w=600"
+        }
       },
       {
         id: "g2",
@@ -426,7 +527,14 @@
         birthYear: 2003,
         hometown: "TP. Hồ Chí Minh",
         measurements: "84 - 58 - 89",
-        image: "https://images.pexels.com/photos/1382734/pexels-photo-1382734.jpeg?auto=compress&cs=tinysrgb&w=400"
+        image: "https://images.pexels.com/photos/1382734/pexels-photo-1382734.jpeg?auto=compress&cs=tinysrgb&w=400",
+        bodyPhotos: {
+          front: "https://images.pexels.com/photos/1382734/pexels-photo-1382734.jpeg?auto=compress&cs=tinysrgb&w=600",
+          back: "https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=600",
+          close: "https://images.pexels.com/photos/1858175/pexels-photo-1858175.jpeg?auto=compress&cs=tinysrgb&w=600",
+          far: "https://images.pexels.com/photos/1542085/pexels-photo-1542085.jpeg?auto=compress&cs=tinysrgb&w=600",
+          full: "https://images.pexels.com/photos/1845534/pexels-photo-1845534.jpeg?auto=compress&cs=tinysrgb&w=600"
+        }
       },
       {
         id: "g3",
@@ -434,7 +542,14 @@
         birthYear: 2001,
         hometown: "Đà Nẵng",
         measurements: "88 - 61 - 92",
-        image: "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=400"
+        image: "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=400",
+        bodyPhotos: {
+          front: "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=600",
+          back: "https://images.pexels.com/photos/2726111/pexels-photo-2726111.jpeg?auto=compress&cs=tinysrgb&w=600",
+          close: "https://images.pexels.com/photos/1382731/pexels-photo-1382731.jpeg?auto=compress&cs=tinysrgb&w=600",
+          far: "https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&cs=tinysrgb&w=600",
+          full: "https://images.pexels.com/photos/1542085/pexels-photo-1542085.jpeg?auto=compress&cs=tinysrgb&w=600"
+        }
       },
       {
         id: "g4",
@@ -442,7 +557,14 @@
         birthYear: 2004,
         hometown: "Hải Phòng",
         measurements: "83 - 57 - 88",
-        image: "https://images.pexels.com/photos/1036623/pexels-photo-1036623.jpeg?auto=compress&cs=tinysrgb&w=400"
+        image: "https://images.pexels.com/photos/1036623/pexels-photo-1036623.jpeg?auto=compress&cs=tinysrgb&w=400",
+        bodyPhotos: {
+          front: "https://images.pexels.com/photos/1036623/pexels-photo-1036623.jpeg?auto=compress&cs=tinysrgb&w=600",
+          back: "https://images.pexels.com/photos/1845534/pexels-photo-1845534.jpeg?auto=compress&cs=tinysrgb&w=600",
+          close: "https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=600",
+          far: "https://images.pexels.com/photos/1858175/pexels-photo-1858175.jpeg?auto=compress&cs=tinysrgb&w=600",
+          full: "https://images.pexels.com/photos/2726111/pexels-photo-2726111.jpeg?auto=compress&cs=tinysrgb&w=600"
+        }
       },
       {
         id: "g5",
@@ -450,7 +572,14 @@
         birthYear: 2000,
         hometown: "Bắc Ninh",
         measurements: "87 - 60 - 91",
-        image: "https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&cs=tinysrgb&w=400"
+        image: "https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&cs=tinysrgb&w=400",
+        bodyPhotos: {
+          front: "https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&cs=tinysrgb&w=600",
+          back: "https://images.pexels.com/photos/1382734/pexels-photo-1382734.jpeg?auto=compress&cs=tinysrgb&w=600",
+          close: "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=600",
+          far: "https://images.pexels.com/photos/1542085/pexels-photo-1542085.jpeg?auto=compress&cs=tinysrgb&w=600",
+          full: "https://images.pexels.com/photos/1858175/pexels-photo-1858175.jpeg?auto=compress&cs=tinysrgb&w=600"
+        }
       },
       {
         id: "g6",
@@ -458,7 +587,14 @@
         birthYear: 2002,
         hometown: "Cần Thơ",
         measurements: "85 - 59 - 90",
-        image: "https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=400"
+        image: "https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=400",
+        bodyPhotos: {
+          front: "https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=600",
+          back: "https://images.pexels.com/photos/1036623/pexels-photo-1036623.jpeg?auto=compress&cs=tinysrgb&w=600",
+          close: "https://images.pexels.com/photos/1382731/pexels-photo-1382731.jpeg?auto=compress&cs=tinysrgb&w=600",
+          far: "https://images.pexels.com/photos/2726111/pexels-photo-2726111.jpeg?auto=compress&cs=tinysrgb&w=600",
+          full: "https://images.pexels.com/photos/1845534/pexels-photo-1845534.jpeg?auto=compress&cs=tinysrgb&w=600"
+        }
       },
       {
         id: "g7",
@@ -466,7 +602,14 @@
         birthYear: 2003,
         hometown: "Quảng Ninh",
         measurements: "86 - 58 - 89",
-        image: "https://images.pexels.com/photos/1858175/pexels-photo-1858175.jpeg?auto=compress&cs=tinysrgb&w=400"
+        image: "https://images.pexels.com/photos/1858175/pexels-photo-1858175.jpeg?auto=compress&cs=tinysrgb&w=400",
+        bodyPhotos: {
+          front: "https://images.pexels.com/photos/1858175/pexels-photo-1858175.jpeg?auto=compress&cs=tinysrgb&w=600",
+          back: "https://images.pexels.com/photos/1542085/pexels-photo-1542085.jpeg?auto=compress&cs=tinysrgb&w=600",
+          close: "https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&cs=tinysrgb&w=600",
+          far: "https://images.pexels.com/photos/1382734/pexels-photo-1382734.jpeg?auto=compress&cs=tinysrgb&w=600",
+          full: "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=600"
+        }
       },
       {
         id: "g8",
@@ -474,7 +617,14 @@
         birthYear: 2001,
         hometown: "Nghệ An",
         measurements: "89 - 62 - 93",
-        image: "https://images.pexels.com/photos/1542085/pexels-photo-1542085.jpeg?auto=compress&cs=tinysrgb&w=400"
+        image: "https://images.pexels.com/photos/1542085/pexels-photo-1542085.jpeg?auto=compress&cs=tinysrgb&w=400",
+        bodyPhotos: {
+          front: "https://images.pexels.com/photos/1542085/pexels-photo-1542085.jpeg?auto=compress&cs=tinysrgb&w=600",
+          back: "https://images.pexels.com/photos/1845534/pexels-photo-1845534.jpeg?auto=compress&cs=tinysrgb&w=600",
+          close: "https://images.pexels.com/photos/1036623/pexels-photo-1036623.jpeg?auto=compress&cs=tinysrgb&w=600",
+          far: "https://images.pexels.com/photos/1239291/pexels-photo-1239291.jpeg?auto=compress&cs=tinysrgb&w=600",
+          full: "https://images.pexels.com/photos/2726111/pexels-photo-2726111.jpeg?auto=compress&cs=tinysrgb&w=600"
+        }
       },
       {
         id: "g9",
@@ -482,7 +632,14 @@
         birthYear: 2004,
         hometown: "Thái Nguyên",
         measurements: "84 - 58 - 88",
-        image: "https://images.pexels.com/photos/1845534/pexels-photo-1845534.jpeg?auto=compress&cs=tinysrgb&w=400"
+        image: "https://images.pexels.com/photos/1845534/pexels-photo-1845534.jpeg?auto=compress&cs=tinysrgb&w=400",
+        bodyPhotos: {
+          front: "https://images.pexels.com/photos/1845534/pexels-photo-1845534.jpeg?auto=compress&cs=tinysrgb&w=600",
+          back: "https://images.pexels.com/photos/2726111/pexels-photo-2726111.jpeg?auto=compress&cs=tinysrgb&w=600",
+          close: "https://images.pexels.com/photos/1382734/pexels-photo-1382734.jpeg?auto=compress&cs=tinysrgb&w=600",
+          far: "https://images.pexels.com/photos/1130626/pexels-photo-1130626.jpeg?auto=compress&cs=tinysrgb&w=600",
+          full: "https://images.pexels.com/photos/1858175/pexels-photo-1858175.jpeg?auto=compress&cs=tinysrgb&w=600"
+        }
       },
       {
         id: "g10",
@@ -490,12 +647,19 @@
         birthYear: 2002,
         hometown: "Lâm Đồng",
         measurements: "85 - 59 - 91",
-        image: "https://images.pexels.com/photos/2726111/pexels-photo-2726111.jpeg?auto=compress&cs=tinysrgb&w=400"
+        image: "https://images.pexels.com/photos/2726111/pexels-photo-2726111.jpeg?auto=compress&cs=tinysrgb&w=400",
+        bodyPhotos: {
+          front: "https://images.pexels.com/photos/2726111/pexels-photo-2726111.jpeg?auto=compress&cs=tinysrgb&w=600",
+          back: "https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=600",
+          close: "https://images.pexels.com/photos/1542085/pexels-photo-1542085.jpeg?auto=compress&cs=tinysrgb&w=600",
+          far: "https://images.pexels.com/photos/1382731/pexels-photo-1382731.jpeg?auto=compress&cs=tinysrgb&w=600",
+          full: "https://images.pexels.com/photos/1036623/pexels-photo-1036623.jpeg?auto=compress&cs=tinysrgb&w=600"
+        }
       }
     ];
 
     const CURRENT_YEAR = new Date().getFullYear();
-    const STORAGE_KEY = "profile_checks_10_v4";
+    const STORAGE_KEY = "profile_checks_10_v5";
 
     function loadSavedChecks() {
       try {
@@ -528,7 +692,8 @@
         savedChecks[personId] = {
           items: {},
           evaluated: false,
-          customNote: ""
+          customNote: "",
+          selectedAngle: "front"
         };
       }
       if (!savedChecks[personId].items || typeof savedChecks[personId].items !== "object") {
@@ -539,6 +704,10 @@
       }
       if (typeof savedChecks[personId].customNote !== "string") {
         savedChecks[personId].customNote = "";
+      }
+      const validKeys = BODY_ANGLES.map((a) => a.key);
+      if (!validKeys.includes(savedChecks[personId].selectedAngle)) {
+        savedChecks[personId].selectedAngle = "front";
       }
       return savedChecks[personId];
     }
@@ -580,6 +749,65 @@
         : "";
 
       return `Với <strong>${escapeHtml(person.name)}</strong> (${escapeHtml(EXPECTED_TAG)}), qua các tiêu chí đã chọn, bạn là người <strong>${escapeHtml(joinedTraits)}</strong>.${extra}`;
+    }
+
+    function getBodyPhotoUrl(person, angleKey) {
+      const map = person.bodyPhotos || {};
+      return map[angleKey] || person.image;
+    }
+
+    function renderBodyGallery(person, state) {
+      const activeKey = state.selectedAngle || "front";
+      const activeAngleObj = BODY_ANGLES.find((a) => a.key === activeKey) || BODY_ANGLES[0];
+      const featuredUrl = getBodyPhotoUrl(person, activeKey);
+      const fallbackFeatured = `https://ui-avatars.com/api/?name=${encodeURIComponent(person.name + " " + activeAngleObj.label)}&background=ffedd5&color=9a3412&size=400`;
+
+      const tabsHTML = BODY_ANGLES.map(
+        (ang) => `
+          <button
+            type="button"
+            class="angle-tab js-angle-btn ${ang.key === activeKey ? "active" : ""}"
+            data-id="${escapeHtml(person.id)}"
+            data-angle="${ang.key}"
+          >
+            ${escapeHtml(ang.label)}
+          </button>
+        `
+      ).join("");
+
+      const thumbsHTML = BODY_ANGLES.map((ang) => {
+        const thumbUrl = getBodyPhotoUrl(person, ang.key);
+        const fallbackThumb = `https://ui-avatars.com/api/?name=${encodeURIComponent(ang.label)}&background=ffedd5&color=9a3412&size=120`;
+        return `
+          <div
+            class="thumb-item js-angle-btn ${ang.key === activeKey ? "active" : ""}"
+            data-id="${escapeHtml(person.id)}"
+            data-angle="${ang.key}"
+          >
+            <img
+              class="thumb-img"
+              src="${escapeHtml(thumbUrl)}"
+              alt="${escapeHtml(person.name)} - ${escapeHtml(ang.label)}"
+              onerror="this.onerror=null;this.src='${fallbackThumb}';"
+            />
+            <span class="thumb-label">${escapeHtml(ang.label)}</span>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        <div class="body-gallery-wrap">
+          <div class="body-gallery-heading">Ảnh cả thân hình (5 góc — đang xem: ${escapeHtml(activeAngleObj.label)})</div>
+          <div class="angle-tabs">${tabsHTML}</div>
+          <img
+            class="featured-body-photo js-featured-photo"
+            src="${escapeHtml(featuredUrl)}"
+            alt="${escapeHtml(person.name)} - góc ${escapeHtml(activeAngleObj.label)}"
+            onerror="this.onerror=null;this.src='${fallbackFeatured}';"
+          />
+          <div class="five-thumbs">${thumbsHTML}</div>
+        </div>
+      `;
     }
 
     function renderCards(pageItems) {
@@ -635,6 +863,7 @@
                   placeholder="VD: Thích kiểu cười nhẹ, nói chuyện thẳng thắn..."
                   value="${escapeHtml(state.customNote)}"
                 />
+                ${renderBodyGallery(person, state)}
               </div>
             `
             : "";
@@ -699,6 +928,7 @@
             return;
           }
           state.evaluated = true;
+          if (!state.selectedAngle) state.selectedAngle = "front";
           saveState();
           updateView();
         });
@@ -709,6 +939,17 @@
           const personId = btn.dataset.id;
           const state = ensurePersonState(personId);
           state.evaluated = false;
+          saveState();
+          updateView();
+        });
+      });
+
+      grid.querySelectorAll(".js-angle-btn").forEach((el) => {
+        el.addEventListener("click", () => {
+          const personId = el.dataset.id;
+          const angleKey = el.dataset.angle;
+          const state = ensurePersonState(personId);
+          state.selectedAngle = angleKey;
           saveState();
           updateView();
         });
