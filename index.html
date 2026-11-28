@@ -628,33 +628,33 @@
 
     const PHOTO_PAGES = [
       { key: "p1", pageTitle: "Ảnh 1/5 — Toàn Bộ CV & Chân Dung", type: "cv" },
-      { key: "p2", pageTitle: "Ảnh 2/5 — Váy Góc 1", type: "dress" },
-      { key: "p3", pageTitle: "Ảnh 3/5 — Váy Góc 2", type: "dress" },
-      { key: "p4", pageTitle: "Ảnh 4/5 — Váy Góc 3", type: "dress" },
-      { key: "p5", pageTitle: "Ảnh 5/5 — Váy Góc 4", type: "dress" }
+      { key: "p2", pageTitle: "Ảnh 2/5 — Khuôn Mặt, Mắt & Dáng Người", type: "dress" },
+      { key: "p3", pageTitle: "Ảnh 3/5 — Vú, Eo & Tay", type: "dress" },
+      { key: "p4", pageTitle: "Ảnh 4/5 — Mông, Chân & Dáng Người", type: "dress" },
+      { key: "p5", pageTitle: "Ảnh 5/5 — Tổng Thể Khuôn Mặt, Eo, Mông & Chân", type: "dress" }
     ];
 
-    // Tiêu chí đánh giá riêng cho từng ảnh váy (Ảnh 2 -> Ảnh 5)
+    // Mỗi ảnh (2, 3, 4, 5) có bộ tiêu chí & nhận xét khác nhau theo từng bộ phận cơ thể
     const DRESS_EVAL_CRITERIA_BY_SLOT = {
       p2: [
-        { label: "Xinh gái", comment: "Gương mặt sáng, nét mặt xinh gái nổi bật trong khung hình." },
-        { label: "Vú to", comment: "Vòng 1 đầy đặn, phần thân trên tạo đường cong rõ nét." },
-        { label: "Chân đẹp", comment: "Đôi chân thon gọn, tỷ lệ thân dưới cân đối." }
+        { label: "Khuôn mặt", comment: "Gương mặt cân đối, nét mặt thanh tú và dễ tạo thiện cảm ngay khi nhìn." },
+        { label: "Mắt", comment: "Đôi mắt rõ nét, ánh nhìn sáng và có hồn." },
+        { label: "Dáng người", comment: "Dáng đứng thẳng, tổng thể thân người gọn gàng và hài hòa." }
       ],
       p3: [
-        { label: "Xinh gái", comment: "Thần thái dịu dàng, trông xinh gái và cuốn hút khi bước đi." },
-        { label: "Vú to", comment: "Vòng 1 nở nang, dáng váy ôm nhẹ tôn vòng ngực." },
-        { label: "Chân đẹp", comment: "Đôi chân thẳng và đẹp, bước chân thanh thoát." }
+        { label: "Vú", comment: "Vòng 1 đầy đặn, phần thân trên nổi bật và cân đối với dáng người." },
+        { label: "Eo", comment: "Vòng eo thon gọn, tạo độ thắt rõ ràng giữa thân trên và thân dưới." },
+        { label: "Tay", comment: "Đôi tay thon mảnh, cử chỉ và dáng tay đặt tự nhiên, mềm mại." }
       ],
       p4: [
-        { label: "Xinh gái", comment: "Nét xinh gái tự nhiên, ánh nhìn hài hòa với khung cảnh." },
-        { label: "Vú to", comment: "Vòng 1 đầy đặn, vóc dáng nữ tính rõ ràng." },
-        { label: "Chân đẹp", comment: "Chân đẹp, dáng đứng tôn chiều cao và tỷ lệ cơ thể." }
+        { label: "Mông", comment: "Vòng 3 tròn đầy, đường cong phía sau rõ nét và hài hòa." },
+        { label: "Chân", comment: "Đôi chân thon dài, thẳng đẹp và tạo cảm giác vóc dáng thanh thoát." },
+        { label: "Dáng người", comment: "Dáng người uyển chuyển, khung hình rộng làm nổi bật tỷ lệ cơ thể." }
       ],
       p5: [
-        { label: "Xinh gái", comment: "Gương mặt xinh gái, tổng thể nhìn tươi tắn và dễ gây chú ý." },
-        { label: "Vú to", comment: "Vòng 1 đầy đặn, phần ngực cân đối với vóc dáng." },
-        { label: "Chân đẹp", comment: "Đôi chân thon đẹp, tạo cảm giác vóc dáng thanh mảnh." }
+        { label: "Khuôn mặt & Mắt", comment: "Gương mặt sáng kết hợp ánh mắt rõ nét tạo điểm nhấn thu hút." },
+        { label: "Eo & Mông", comment: "Vòng eo nhỏ kết hợp vòng 3 đầy đặn tạo đường cong đồng hồ cát rõ ràng." },
+        { label: "Chân & Tay", comment: "Tay và chân thon gọn, hài hòa với tổng thể vóc dáng từ đầu đến chân." }
       ]
     };
 
@@ -878,7 +878,7 @@
       };
     });
 
-    const STORAGE_KEY = "profile_checks_11_v10";
+    const STORAGE_KEY = "profile_checks_11_v11";
 
     function loadSavedChecks() {
       try {
@@ -963,15 +963,15 @@
 
       const parts = [];
       if (activeItems.length > 0) {
-        const names = activeItems.map((it) => it.label.toLowerCase()).join(", ");
+        const names = activeItems.map((it) => it.label).join(", ");
         const details = activeItems.map((it) => it.comment).join(" ");
-        parts.push(`Đánh giá ảnh này: <strong>${escapeHtml(names)}</strong>. ${escapeHtml(details)}`);
+        parts.push(`Điểm nhấn đã chọn (${escapeHtml(names)}): ${escapeHtml(details)}`);
       } else {
-        parts.push("Chưa tích tiêu chí nào cho ảnh này — hãy tích chọn <em>xinh gái</em>, <em>vú to</em> hoặc <em>chân đẹp</em> bên trên.");
+        parts.push("Chưa tích điểm nhấn nào ở ảnh này — hãy tích chọn các mục bên trên.");
       }
 
       if (noteText && noteText.trim()) {
-        parts.push(`Ghi chú riêng cho ảnh này: "${escapeHtml(noteText.trim())}".`);
+        parts.push(`Nhận xét thêm: "${escapeHtml(noteText.trim())}".`);
       }
 
       return parts.join(" ");
@@ -1114,7 +1114,7 @@
 
       return `
         <div class="traits-section">
-          <h3>Đánh giá riêng cho ${escapeHtml(pageMeta.pageTitle)}</h3>
+          <h3>Vẻ đẹp &amp; điểm nhấn — ${escapeHtml(pageMeta.pageTitle)}</h3>
           <div class="photo-eval-list">${checksHTML}</div>
         </div>
 
@@ -1124,7 +1124,7 @@
             type="text"
             id="dressPhotoNoteInput"
             class="note-input"
-            placeholder="Nhập nhận xét riêng cho ảnh này (VD: xinh gái, vú to, chân đẹp...)"
+            placeholder="Tự ghi thêm nhận xét riêng cho ảnh này..."
             value="${escapeHtml(noteText)}"
           />
         </div>
